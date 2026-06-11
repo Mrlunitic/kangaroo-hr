@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Kangaroo HR Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/images/brand/logo.png" alt="Logo">
+            <div class="sidebar-logo-text">
+                <div class="brand">Kangaroo HR</div>
+                <div class="sub">Admin Panel</div>
+            </div>
+            <span class="sidebar-badge">ADMIN</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Main Menu</div>
+            <a href="dashboard.html" class="nav-item active" data-page="dashboard">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Overview</span>
+            </a>
+            <a href="manage-jobs.html" class="nav-item" data-page="manage">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Manage Jobs</span>
+                <span class="badge" id="nav-job-count">0</span>
+            </a>
+            <a href="add-job.html" class="nav-item" data-page="add">
+                <i class="fa-solid fa-plus-circle"></i>
+                <span>Add New Job</span>
+            </a>
+
+            <div class="nav-label" style="margin-top:16px;">Website</div>
+            <a href="../jobs.html" class="nav-item" target="_blank">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>Public Jobs Page</span>
+            </a>
+            <a href="../index.html" class="nav-item" target="_blank">
+                <i class="fa-solid fa-globe"></i>
+                <span>View Website</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" onclick="logout(); return false;">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sign Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div>
+                    <div class="topbar-title">Dashboard Overview</div>
+                    <div class="topbar-subtitle">Welcome back, <span id="admin-email">Admin</span></div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <a href="add-job.html" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-plus"></i> Add Job
+                </a>
+                <div class="topbar-user" id="topbar-user" onclick="toggleDropdown(event)">
+                    <div class="avatar" id="admin-avatar">A</div>
+                    <div class="user-info">
+                        <div class="name" id="admin-email">Administrator</div>
+                        <div class="role">Super Admin</div>
+                    </div>
+                    <div class="user-dropdown-menu" id="user-dropdown">
+                        <a href="manage-admins.html" class="dropdown-item">
+                            <i class="fa-solid fa-users-gear"></i> Manage Admins
+                        </a>
+                        <button class="dropdown-item text-danger" onclick="logout()">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="page-content">
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card" style="--stat-color: var(--primary); --stat-bg: rgba(30,64,175,0.1);">
+                    <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="stat-info">
+                        <div class="value" id="stat-total">—</div>
+                        <div class="label">Total Job Listings</div>
+                    </div>
+                </div>
+                <div class="stat-card" style="--stat-color: var(--success); --stat-bg: rgba(16,185,129,0.1);">
+                    <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-info">
+                        <div class="value" id="stat-active">—</div>
+                        <div class="label">Active Listings</div>
+                    </div>
+                </div>
+                <div class="stat-card" style="--stat-color: #64748b; --stat-bg: rgba(100,116,139,0.1);">
+                    <div class="stat-icon"><i class="fa-solid fa-eye-slash"></i></div>
+                    <div class="stat-info">
+                        <div class="value" id="stat-inactive">—</div>
+                        <div class="label">Inactive Listings</div>
+                    </div>
+                </div>
+                <div class="stat-card" style="--stat-color: var(--accent); --stat-bg: rgba(245,158,11,0.1);">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <div class="value" id="stat-vacancies">—</div>
+                        <div class="label">Total Vacancies</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Jobs -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Recent Job Listings
+                    </div>
+                    <a href="manage-jobs.html" class="btn btn-secondary btn-sm">
+                        View All <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div id="recent-jobs-table">
+                    <div style="padding: 40px; text-align: center;">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        (async () => {
+            const session = await requireAuth();
+            if (!session) return;
+            await loadUserDisplay();
+            await loadDashboardData();
+        })();
+
+        async function loadDashboardData() {
+            try {
+                const { data: jobs, error } = await sb.from('jobs').select('*').order('created_at', { ascending: false });
+                if (error) throw error;
+
+                const total = jobs.length;
+                const active = jobs.filter(j => j.status === 'active').length;
+                const inactive = jobs.filter(j => j.status === 'inactive').length;
+                const vacancies = jobs.reduce((sum, j) => sum + (parseInt(j.vacancies) || 0), 0);
+
+                document.getElementById('stat-total').textContent = total;
+                document.getElementById('stat-active').textContent = active;
+                document.getElementById('stat-inactive').textContent = inactive;
+                document.getElementById('stat-vacancies').textContent = vacancies;
+                document.getElementById('nav-job-count').textContent = total;
+
+                renderRecentJobs(jobs.slice(0, 6));
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to load dashboard data', 'error');
+            }
+        }
+
+        function renderRecentJobs(jobs) {
+            const container = document.getElementById('recent-jobs-table');
+            if (!jobs.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <h3>No jobs yet</h3>
+                        <p>Start by adding your first job listing.</p>
+                        <a href="add-job.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add First Job</a>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Job Title</th>
+                                <th>Location</th>
+                                <th>Vacancies</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${jobs.map(job => `
+                                <tr>
+                                    <td>
+                                        ${job.image_url 
+                                            ? `<img class="job-img" src="${job.image_url}" alt="${job.title}">`
+                                            : `<div class="job-img-placeholder"><i class="fa-solid fa-image"></i></div>`}
+                                    </td>
+                                    <td>
+                                        <div class="job-title-cell">
+                                            <div class="title">${job.title}</div>
+                                        </div>
+                                    </td>
+                                    <td><i class="fa-solid fa-location-dot" style="color:var(--text-muted);margin-right:5px;"></i>${job.location || '—'}</td>
+                                    <td><strong>${job.vacancies || 0}</strong></td>
+                                    <td>
+                                        <span class="badge ${job.status === 'active' ? 'badge-active' : 'badge-inactive'}">
+                                            <span class="badge-dot"></span>${job.status}
+                                        </span>
+                                    </td>
+                                    <td>${formatDate(job.created_at)}</td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a href="add-job.html?id=${job.id}" class="btn btn-secondary btn-sm">
+                                                <i class="fa-solid fa-pen"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome (Local Server)",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}",
+            "userDataDir": true,
+            "preLaunchTask": "Start Kangaroo HR Server"
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome (Local File)",
+            "file": "${workspaceFolder}/index.html",
+            "userDataDir": true
+        },
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Launch Edge (Local Server)",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}",
+            "userDataDir": true,
+            "preLaunchTask": "Start Kangaroo HR Server"
+        },
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Launch Edge (Local File)",
+            "file": "${workspaceFolder}/index.html",
+            "userDataDir": true
+        }
+    ]
+}

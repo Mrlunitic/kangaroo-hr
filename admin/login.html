@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Kangaroo HR</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="login-page">
+
+    <div class="login-card">
+        <div class="login-logo">
+            <img src="../assets/images/brand/logo.png" alt="Kangaroo HR Logo">
+            <div class="login-logo-text">
+                <div class="brand">Kangaroo HR</div>
+                <div class="sub">Admin Control Panel</div>
+            </div>
+        </div>
+
+        <h1>Welcome Back</h1>
+        <p>Sign in with your administrator credentials to access the dashboard.</p>
+
+        <div class="login-error" id="login-error">
+            <i class="fa-solid fa-circle-xmark"></i> <span id="error-msg">Invalid email or password.</span>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" placeholder="admin@kangaroohr.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+                <input type="password" id="password" placeholder="••••••••••" required autocomplete="current-password">
+            </div>
+            <div class="form-options"
+                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; font-size:0.85rem; color:#A0AEC0;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:normal; margin:0;">
+                    <input type="checkbox" id="remember-me"> Remember me
+                </label>
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:normal; margin:0;">
+                    <input type="checkbox" id="show-password"> Show password
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary" id="login-btn">
+                <i class="fa-solid fa-right-to-bracket"></i> Sign In to Dashboard
+            </button>
+        </form>
+
+        <p style="text-align:center; margin-top:24px; font-size:0.78rem; color:rgba(255,255,255,0.3);">
+            <i class="fa-solid fa-shield-halved"></i> Restricted access — authorized admins only.
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        (async () => {
+            // If already logged in, redirect
+            await redirectIfLoggedIn();
+
+            // Load saved credentials
+            const savedEmail = localStorage.getItem('khr_admin_email');
+            const savedPwd = localStorage.getItem('khr_admin_pwd');
+            if (savedEmail && savedPwd) {
+                document.getElementById('email').value = savedEmail;
+                document.getElementById('password').value = savedPwd;
+                document.getElementById('remember-me').checked = true;
+            }
+        })();
+
+        document.getElementById('show-password').addEventListener('change', function () {
+            const pwdInput = document.getElementById('password');
+            pwdInput.type = this.checked ? 'text' : 'password';
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('login-btn');
+            const errorEl = document.getElementById('login-error');
+            const errorMsg = document.getElementById('error-msg');
+
+            errorEl.classList.remove('show');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...';
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+
+            const { error } = await sb.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                errorMsg.textContent = error.message.includes('Invalid')
+                    ? 'Invalid email or password. Please try again.'
+                    : error.message;
+                errorEl.classList.add('show');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In to Dashboard';
+            } else {
+                // Save or clear credentials
+                if (rememberMe) {
+                    localStorage.setItem('khr_admin_email', email);
+                    localStorage.setItem('khr_admin_pwd', password);
+                } else {
+                    localStorage.removeItem('khr_admin_email');
+                    localStorage.removeItem('khr_admin_pwd');
+                }
+
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Success! Redirecting...';
+                setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+            }
+        });
+    </script>
+</body>
+
+</html>

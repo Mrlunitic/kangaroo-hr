@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kangaroo Human Resources Pvt. Ltd. | Nepal's Trusted Manpower Agency</title>
+    <meta name="description"
+        content="Connecting Nepalese Talent to Global Opportunities. Kangaroo Human Resources is a trusted manpower recruitment agency with licensed operations and 10+ years of expertise.">
+    <link rel="stylesheet" href="styles/global.css">
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-container">
+            <div class="top-bar-contact">
+                <span><i class="fa-solid fa-phone"></i> +977 9851120371</span>
+                <span><i class="fa-solid fa-envelope"></i> info@kangaroohrs.com / khrkathmandu@gmail.com</span>
+                <span><i class="fa-solid fa-location-dot"></i> Battisputli, Kathmandu</span>
+            </div>
+            <div class="top-bar-right">
+                <div class="social-links-small" style="display:flex; gap: 10px;">
+                    <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"
+                        style="color: #CBD5E1;"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@kangaroohr" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-tiktok"></i></a>
+                </div>
+                <div class="language-switcher" style="display:flex; align-items:center;">
+                    <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English"
+                        onclick="changeLanguage('en')"
+                        style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
+                    <img src="https://flagcdn.com/w40/np.png" alt="Nepali" title="Nepali" onclick="changeLanguage('np')"
+                        style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
+                    <img src="https://flagcdn.com/w40/ae.png" alt="Arabic" title="Arabic" onclick="changeLanguage('ar')"
+                        style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
+                    <img src="https://flagcdn.com/w40/my.png" alt="Malay" title="Malay" onclick="changeLanguage('ms')"
+                        style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/brand/logo.png" alt="Kangaroo Human Resources Logo">
+                    <div>Kangaroo<span data-i18n="nav_logo_hr"> Human Resources</span></div>
+                </a>
+            </div>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="services.html" data-i18n="nav_services">Services</a></li>
+
+                    <li><a href="jobs.html" data-i18n="nav_jobs">Jobs</a></li>
+                    <li><a href="employers.html" data-i18n="nav_employers">Employers</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero"
+        style="background: linear-gradient(to right, rgba(7, 31, 78, 0.8), rgba(11, 60, 145, 0.7)), url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80') center/cover; padding: 180px 0 120px; color: var(--white); text-align: center;">
+        <div class="container fade-up">
+            <h1 data-i18n="hero_title" style="font-size: 3.5rem; margin-bottom: 20px; color: var(--white);">Connecting
+                Nepalese Talent to Global Opportunities</h1>
+            <p data-i18n="hero_subtitle"
+                style="font-size: 1.2rem; max-width: 800px; margin: 0 auto 40px; color: rgba(255,255,255,0.9);">Trusted
+                manpower recruitment agency with licensed operations and 10+ years of expertise.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="employers.html" class="btn btn-secondary"><i class="fa-solid fa-user-tie"></i> <span
+                        data-i18n="hire_btn">Hire Workers</span></a>
+                <a href="jobs.html" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> <span
+                        data-i18n="apply_btn">Apply for Jobs</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="section">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center;">
+                <div class="fade-up">
+                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80"
+                        alt="Office Meeting" style="border-radius: 8px; box-shadow: var(--shadow-lg);">
+                </div>
+                <div class="fade-up">
+                    <h3 data-i18n="about_who_we_are"
+                        style="color: var(--accent-yellow); font-family: var(--font-body); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">
+                        Who We Are</h3>
+                    <h2 data-i18n="about_trusted_partner" style="font-size: 2.5rem; margin-bottom: 20px;">Your Trusted
+                        Recruitment Partner in Nepal</h2>
+                    <p data-i18n="about_desc" style="margin-bottom: 20px;">Kangaroo Human Resources Pvt. Ltd. is a
+                        government-licensed overseas
+                        employment agency based in Kathmandu. We specialize in sourcing, training, and deploying highly
+                        skilled and semi-skilled Nepalese workers to international markets.</p>
+                    <ul style="margin-bottom: 30px;">
+                        <li style="margin-bottom: 10px;"><i class="fa-solid fa-check"
+                                style="color: var(--primary-blue); margin-right: 10px;"></i> <span
+                                data-i18n="about_list_gov">Government Approved License</span>
+                        </li>
+                        <li style="margin-bottom: 10px;"><i class="fa-solid fa-check"
+                                style="color: var(--primary-blue); margin-right: 10px;"></i> <span
+                                data-i18n="about_list_years">10+ Years of Excellence</span>
+                        </li>
+                        <li style="margin-bottom: 10px;"><i class="fa-solid fa-check"
+                                style="color: var(--primary-blue); margin-right: 10px;"></i> <span
+                                data-i18n="about_list_network">Extensive Global Network</span>
+                        </li>
+                    </ul>
+                    <a href="about.html" class="btn btn-primary" data-i18n="about_discover_more">Discover More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Nepal -->
+    <section class="section">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 50px; align-items: center;">
+                <div class="fade-up">
+                    <h3
+                        style="color: var(--accent-yellow); font-family: var(--font-body); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">
+                        The Nation</h3>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">About Nepal</h2>
+                    <p style="margin-bottom: 15px; color: var(--text-light); line-height: 1.8; text-align: justify;">
+                        Nepal, officially known as the Federal Democratic Republic of Nepal, is a landlocked country in
+                        South Asia that became a republic in 2010. It is bordered by China to the north and India to the
+                        south, east, and west. Covering an area of 147,181 square kilometers and with a population of
+                        approximately 30 million, Nepal ranks as the 93rd largest country by land area. Its capital
+                        city, Kathmandu, serves as the political, cultural and economic center of the nation. The
+                        country is renowned for its remarkable topography, containing over 240 peaks exceeding 20,000
+                        feet, including Mount Everest (Sagarmatha), which stands at 8,848 meters as the highest mountain
+                        in the world.</p>
+
+                    <p style="color: var(--text-light); line-height: 1.8; text-align: justify;">Nepal exhibits
+                        significant climatic diversity due to its varied altitude, ranging from tropical and subtropical
+                        zones below 1,200 meters to temperate zones between 1,200 and 2,400 meters, cold zones from
+                        2,400 to 3,600 meters, subarctic zones between 3,600 and 4,400 meters, and arctic conditions
+                        above 4,400 meters. This variation contributes to the country’s rich and diverse geography,
+                        culture and religious practices. The northern region is dominated by the Himalayas, which
+                        include eight of the world’s ten highest mountains, while the southern plains are fertile and
+                        humid, supporting agriculture and dense settlements. Nepal experiences five distinct
+                        seasons—summer, monsoon, autumn, winter, and spring—and the Himalayan range plays a crucial role
+                        in blocking cold winds from Central Asia while shaping monsoon patterns. However, environmental
+                        challenges such as deforestation remain significant, leading to soil erosion and the degradation
+                        of ecosystems across the country.</p>
+                </div>
+                <div class="fade-up">
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80"
+                        alt="Nepal Himalayas"
+                        style="border-radius: 8px; box-shadow: var(--shadow-lg); width: 100%; height: auto; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Hire from Nepal -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h3 data-i18n="global_advantage"
+                    style="color: var(--accent-yellow); font-family: var(--font-body); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">
+                    Global Advantage</h3>
+                <h2 data-i18n="emp_why_title">Why Nepali Workforce?</h2>
+                <p data-i18n="emp_why_desc" style="max-width: 900px; margin: 0 auto;">The Nepalese workforce is known
+                    for being sincere, humble, loyal, honest, dutiful, dedicated, and hardworking. They are adaptable to
+                    various climatic conditions and are globally recognized for discipline and bravery, often associated
+                    with the reputation of the “Gurkhas” of Nepal.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px;">
+                <!-- Key Qualities -->
+                <div class="fade-up"
+                    style="background: var(--white); padding: 40px; border-radius: 8px; border-top: 4px solid var(--accent-yellow); box-shadow: var(--shadow); border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+                    <h3 style="margin-bottom: 25px; font-size: 1.5rem; color: var(--dark-blue);"><i
+                            class="fa-solid fa-award" style="color: var(--accent-yellow); margin-right: 12px;"></i>Key
+                        Qualities</h3>
+                    <ul style="list-style: none; padding: 0; color: var(--text-dark);">
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-check"
+                                style="color: var(--primary-blue); margin-top: 5px;"></i> <span>Honest and loyal by
+                                nature</span></li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-check"
+                                style="color: var(--primary-blue); margin-top: 5px;"></i> <span>Hardworking and
+                                dedicated</span></li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-check"
+                                style="color: var(--primary-blue); margin-top: 5px;"></i> <span>Adaptable to any
+                                climate</span></li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-check"
+                                style="color: var(--primary-blue); margin-top: 5px;"></i> <span>Quick to adjust to new
+                                environments</span></li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-check"
+                                style="color: var(--primary-blue); margin-top: 5px;"></i> <span>Easily trainable</span>
+                        </li>
+                        <li style="margin-bottom: 0; display: flex; gap: 12px;"><i class="fa-solid fa-check"
+                                style="color: var(--primary-blue); margin-top: 5px;"></i> <span>Accessible for in-person
+                                interviews in Nepal</span></li>
+                    </ul>
+                </div>
+
+                <!-- Why Us -->
+                <div class="fade-up"
+                    style="background: var(--white); padding: 40px; border-radius: 8px; border-top: 4px solid var(--primary-blue); box-shadow: var(--shadow); border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+                    <h3 style="margin-bottom: 25px; font-size: 1.5rem; color: var(--dark-blue);"><i
+                            class="fa-solid fa-handshake"
+                            style="color: var(--primary-blue); margin-right: 12px;"></i>Why Us?</h3>
+                    <ul style="list-style: none; padding: 0; color: var(--text-dark);">
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-angle-right"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i> <span>We source both passive
+                                and active candidates using diverse recruitment methods</span></li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-angle-right"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i> <span>We guarantee our
+                                workers throughout the agreement period</span></li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-angle-right"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i> <span>We present candidates
+                                who match both skills and personality</span></li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-angle-right"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i> <span>Candidates are fully
+                                briefed about the company before interviews</span></li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 12px;"><i class="fa-solid fa-angle-right"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i> <span>Dedicated partner
+                                support throughout the hiring process</span></li>
+                        <li style="margin-bottom: 0; display: flex; gap: 12px;"><i class="fa-solid fa-angle-right"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i> <span>Fast and detailed
+                                feedback after interviews</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2 data-i18n="services_title">Our Primary Services</h2>
+                <p data-i18n="services_subtitle">Comprehensive recruitment workflows tailored to meet the dynamic needs
+                    of global employers and
+                    talented job seekers.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="fade-up"
+                    style="background: var(--light-bg); padding: 40px; border-radius: 8px; box-shadow: var(--shadow); text-align: center; transition: var(--transition);">
+                    <div
+                        style="width: 70px; height: 70px; background: rgba(11, 60, 145, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--primary-blue); font-size: 2rem;">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3 data-i18n="service_recruitment_title" style="margin-bottom: 15px;">Overseas Recruitment</h3>
+                    <p data-i18n="service_recruitment_desc" style="color: var(--text-light); margin-bottom: 20px;">
+                        End-to-end personnel acquisition
+                        connecting international companies with top-tier Nepalese talent.</p>
+                </div>
+                <div class="fade-up"
+                    style="background: var(--light-bg); padding: 40px; border-radius: 8px; box-shadow: var(--shadow); text-align: center; transition: var(--transition);">
+                    <div
+                        style="width: 70px; height: 70px; background: rgba(11, 60, 145, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--primary-blue); font-size: 2rem;">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 data-i18n="service_training_title" style="margin-bottom: 15px;">Pre-Departure Training</h3>
+                    <p data-i18n="service_training_desc" style="color: var(--text-light); margin-bottom: 20px;">
+                        Comprehensive orientation and skill
+                        enhancement to ensure candidates are job-ready from day one.</p>
+                </div>
+                <div class="fade-up"
+                    style="background: var(--light-bg); padding: 40px; border-radius: 8px; box-shadow: var(--shadow); text-align: center; transition: var(--transition);">
+                    <div
+                        style="width: 70px; height: 70px; background: rgba(11, 60, 145, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--primary-blue); font-size: 2rem;">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <h3 data-i18n="service_visa_title" style="margin-bottom: 15px;">Visa & Documentation</h3>
+                    <p data-i18n="service_visa_desc" style="color: var(--text-light); margin-bottom: 20px;">Hassle-free
+                        processing of medicals, visas,
+                        and ticketing for swift legal deployment.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="services.html" class="btn btn-primary" data-i18n="services_view_all">View All Details</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recruitment Process Summary -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2 data-i18n="process_title">Our Streamlined Recruitment Process</h2>
+                <p data-i18n="process_subtitle">We've standardized our hiring workflow to ensure speed and candidate
+                    quality.</p>
+            </div>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
+                <div class="fade-up">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--primary-blue); color: var(--white); font-size: 1.5rem; font-weight: bold; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px;">
+                        1</div>
+                    <h4 data-i18n="process_step_1_title">Demand Letter</h4>
+                    <p data-i18n="process_step_1_desc" style="font-size: 0.9rem; color: var(--text-light);">Approval and
+                        documentation from employer.
+                    </p>
+                </div>
+                <div class="fade-up" style="transition-delay: 0.1s;">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--accent-yellow); color: var(--dark-blue); font-size: 1.5rem; font-weight: bold; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px;">
+                        2</div>
+                    <h4 data-i18n="process_step_2_title">Sourcing</h4>
+                    <p data-i18n="process_step_2_desc" style="font-size: 0.9rem; color: var(--text-light);">Advertising
+                        and interviewing candidates.</p>
+                </div>
+                <div class="fade-up" style="transition-delay: 0.2s;">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--primary-blue); color: var(--white); font-size: 1.5rem; font-weight: bold; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px;">
+                        3</div>
+                    <h4 data-i18n="process_step_3_title">Selection</h4>
+                    <p data-i18n="process_step_3_desc" style="font-size: 0.9rem; color: var(--text-light);">Final
+                        employer video or trade-test
+                        interviews.</p>
+                </div>
+                <div class="fade-up" style="transition-delay: 0.3s;">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--accent-yellow); color: var(--dark-blue); font-size: 1.5rem; font-weight: bold; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px;">
+                        4</div>
+                    <h4 data-i18n="process_step_4_title">Visa Processing</h4>
+                    <p data-i18n="process_step_4_desc" style="font-size: 0.9rem; color: var(--text-light);">Medical
+                        clearance and stamping.</p>
+                </div>
+                <div class="fade-up" style="transition-delay: 0.4s;">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--primary-blue); color: var(--white); font-size: 1.5rem; font-weight: bold; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px;">
+                        5</div>
+                    <h4 data-i18n="process_step_5_title">Deployment</h4>
+                    <p data-i18n="process_step_5_desc" style="font-size: 0.9rem; color: var(--text-light);">
+                        Pre-departure training and flight
+                        arrangements.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="employers.html" class="btn btn-outline" style="border-width: 1px;"
+                    data-i18n="process_info_employers">Information for
+                    Employers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- International Reach -->
+    <section class="section"
+        style="background: linear-gradient(rgba(7, 31, 78, 0.9), rgba(11, 60, 145, 0.9)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80') center/cover; color: var(--white); text-align: center;">
+        <div class="container fade-up">
+            <h2 data-i18n="reach_title" style="color: var(--white); font-size: 2.5rem; margin-bottom: 20px;">Our
+                International Reach</h2>
+            <p data-i18n="reach_subtitle"
+                style="color: #CBD5E1; font-size: 1.1rem; max-width: 700px; margin: 0 auto 50px;">Proudly deploying
+                premium Nepalese talent to major commercial hubs and leading organizations worldwide.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+                    <i class="fa-solid fa-earth-africa"
+                        style="font-size: 2.5rem; color: var(--accent-yellow); margin-bottom: 15px;"></i>
+                    <h3 data-i18n="reach_me_title" style="color: var(--white); margin-bottom: 15px;">Middle East (Gulf)
+                    </h3>
+                    <p data-i18n="reach_me_desc" style="color: #CBD5E1; font-size: 1rem;">UAE, Saudi Arabia, Qatar,
+                        Oman, Bahrain, Kuwait</p>
+                </div>
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+                    <i class="fa-solid fa-earth-asia"
+                        style="font-size: 2.5rem; color: var(--accent-yellow); margin-bottom: 15px;"></i>
+                    <h3 data-i18n="reach_ap_title" style="color: var(--white); margin-bottom: 15px;">Asia Pacific</h3>
+                    <p data-i18n="reach_ap_desc" style="color: #CBD5E1; font-size: 1rem;">Malaysia, Singapore, Maldives,
+                        Brunei</p>
+                </div>
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+                    <i class="fa-solid fa-earth-europe"
+                        style="font-size: 2.5rem; color: var(--accent-yellow); margin-bottom: 15px;"></i>
+                    <h3 data-i18n="reach_eu_title" style="color: var(--white); margin-bottom: 15px;">Europe</h3>
+                    <p data-i18n="reach_eu_desc" style="color: #CBD5E1; font-size: 1rem;">Poland, Romania, Croatia,
+                        Portugal, Cyprus</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container fade-up">
+            <div class="section-title">
+                <h2 data-i18n="faq_title">Why Choose Kangaroo Human Resources? (FAQ)</h2>
+                <p data-i18n="faq_subtitle">Answers to common questions regarding our process, reliability, and
+                    competitive edge.</p>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-question" data-i18n="faq_q1">
+                        Are you a licensed agency?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq_a1" style="margin-bottom: 15px;">Yes, we are fully licensed and authorized by
+                            the Department of
+                            Foreign Employment under the Government of Nepal. We comply strictly with all national and
+                            international recruitment laws ensuring zero legal risks for you.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-i18n="faq_q2">
+                        How long does recruitment take?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq_a2" style="margin-bottom: 15px;">Once the demand letter is verified, the
+                            sourcing and
+                            interviewing usually take 1-2 weeks. After final selection, visa processing and deployment
+                            generally take 3-4 weeks depending on the respective embassy's speed.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-i18n="faq_q3">
+                        Do you offer candidate replacements?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq_a3" style="margin-bottom: 15px;">Absolutely. If a candidate fails their
+                            medical exam abroad or
+                            proves technically incompetent within the probation period (as agreed upon), we provide an
+                            equivalent replacement candidate free of processing charges.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-i18n="faq_q4">
+                        Do you provide pre-departure orientation?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq_a4" style="margin-bottom: 15px;">Yes, it is mandatory. All candidates undergo
+                            a thorough briefing
+                            about the host country's culture, lab laws, company rules, and safety/health awareness
+                            before they board the plane.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-bg">
+        <div class="container fade-up">
+            <div class="section-title">
+                <h2 data-i18n="testimonials_title">Testimonies of Impact</h2>
+                <p data-i18n="testimonials_subtitle">Hear from the people whose careers and businesses have been
+                    positively transformed.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <p style="font-style: italic; margin-bottom: 20px; color: var(--text-light);">"Kangaroo Human
+                        Resources entirely
+                        transformed our staffing shortages. Their candidates from Nepal were not only highly skilled but
+                        possessed an incredible work ethic. They are now an integral part of our Dubai operations."</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80"
+                            alt="Client 1" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4 style="margin: 0; font-size: 1rem;">Ahmed Al Farsi</h4>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--primary-blue);">HR Director, UAE
+                                Construction Group</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <p style="font-style: italic; margin-bottom: 20px; color: var(--text-light);">"As a job seeker from
+                        Pokhara, I was terrified of overseas scams. Kangaroo Human Resources was transparent, secured my
+                        visa to
+                        Malaysia fairly, and even checked on me after deployment. Excellent agency!"</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1543132220-4bf5292c9f4d?auto=format&fit=crop&q=80"
+                            alt="Client 2" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4 style="margin: 0; font-size: 1rem;">Rabin Gurung</h4>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--primary-blue);">Security Supervisor,
+                                Malaysia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <p style="font-style: italic; margin-bottom: 20px; color: var(--text-light);">"The speed at which
+                        Kangaroo Human Resources sourced hospitality staff for our hotels across Qatar was remarkable.
+                        The
+                        pre-training paid off, making onboarding virtually effortless. Highly recommended."</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80"
+                            alt="Client 3" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4 style="margin: 0; font-size: 1rem;">Sarah Jenkins</h4>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--primary-blue);">Operations Lead, Qatar
+                                Hospitality</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Clients -->
+    <section class="section">
+        <div class="container fade-up">
+            <div class="section-title">
+                <h2 data-i18n="trusted_clients_title">Meet Our Trusted Clients</h2>
+                <p data-i18n="trusted_clients_subtitle">We are proud to serve some of the most dynamic organizations
+                    across the globe.</p>
+            </div>
+            <div class="client-logo-grid">
+                <i class="fa-solid fa-building" style="font-size: 3rem; color: var(--text-light);"></i>
+                <i class="fa-solid fa-hospital" style="font-size: 3rem; color: var(--text-light);"></i>
+                <i class="fa-solid fa-cart-shopping" style="font-size: 3rem; color: var(--text-light);"></i>
+                <i class="fa-solid fa-hotel" style="font-size: 3rem; color: var(--text-light);"></i>
+                <i class="fa-solid fa-industry" style="font-size: 3rem; color: var(--text-light);"></i>
+                <i class="fa-solid fa-helmet-safety" style="font-size: 3rem; color: var(--text-light);"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Link to latest jobs -->
+    <section class="section section-bg" style="text-align: center;">
+        <div class="container fade-up">
+            <h2 data-i18n="jobs_banner_title">Looking for Overseas Jobs?</h2>
+            <p data-i18n="jobs_banner_subtitle" style="margin-bottom: 30px;">Browse our latest openings in the Gulf,
+                Europe, and Malaysia.</p>
+            <a href="jobs.html" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem;"
+                data-i18n="jobs_banner_btn">View Current
+                Openings</a>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section"
+        style="background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue)); text-align: center; color: var(--white);">
+        <div class="container fade-up">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h2 data-i18n="cta_source_talent" style="color: var(--white); font-size: 2.5rem; margin-bottom: 20px;">
+                    Ready to Source Top Talent?
+                </h2>
+                <p data-i18n="cta_source_talent_desc" style="font-size: 1.1rem; margin-bottom: 30px; color: #CBD5E1;">
+                    Partner with us to find the right
+                    workforce for your projects globally. Fast, reliable, and compliant.</p>
+                <a href="employers.html" class="btn btn-secondary" style="font-size: 1.1rem; padding: 15px 35px;"
+                    data-i18n="cta_consultation_btn">Request a Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <a href="index.html"
+                            style="color: var(--white); font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+                            <img src="assets/images/brand/logo.png" alt="Kangaroo Human Resources Logo"
+                                style="height: 60px; width: auto; border-radius: 50%; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+                            <div>Kangaroo<span style="color: var(--accent-yellow);" data-i18n="nav_logo_hr"> Human
+                                    Resources</span></div>
+                        </a>
+                    </div>
+                    <p>Government Licensed overseas manpower employment agency bridging the gap between Nepalese
+                        professionals and global corporations.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@kangaroohr" target="_blank"><i
+                                class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="footer_quick_links">Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_about">About Us</span></a></li>
+                        <li><a href="jobs.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_jobs">Current Openings</span></a></li>
+                        <li><a href="employers.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_employers">For Employers</span></a></li>
+                        <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_contact">Contact Us</span></a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="footer_our_services">Our Services</h3>
+                    <ul>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services">Overseas Recruitment</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_sourcing">Sourcing & Training</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_visa">Visa Assistance</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_consulting">Employer Consulting</span></a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" id="footer-contact">
+                    <h3 data-i18n="footer_contact_info">Contact Info</h3>
+                    <ul style="color: #CBD5E1;">
+                        <li style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <i class="fa-solid fa-location-dot"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i>
+                            <span>Battisputli, Kathmandu, Nepal</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <i class="fa-solid fa-phone" style="color: var(--accent-yellow); margin-top: 5px;"></i>
+                            <span>+977 9851120371</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: flex-start;">
+                            <i class="fa-solid fa-envelope" style="color: var(--accent-yellow); margin-top: 5px;"></i>
+                            <span style="display: flex; flex-direction: column; gap: 5px;">
+                                <span>info@kangaroohrs.com</span>
+                                <span>khrkathmandu@gmail.com</span>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="copyright">&copy; 2026 Kangaroo Human Resources Pvt. Ltd. All Rights Reserved. Designed
+                    for Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9779851120371" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+
+
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

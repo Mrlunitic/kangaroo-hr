@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Admins | Kangaroo HR Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/images/brand/logo.png" alt="Logo">
+            <div class="sidebar-logo-text">
+                <div class="brand">Kangaroo HR</div>
+                <div class="sub">Admin Panel</div>
+            </div>
+            <span class="sidebar-badge">ADMIN</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Main Menu</div>
+            <a href="dashboard.html" class="nav-item" data-page="dashboard">
+                <i class="fa-solid fa-gauge-high"></i><span>Overview</span>
+            </a>
+            <a href="manage-jobs.html" class="nav-item" data-page="manage">
+                <i class="fa-solid fa-briefcase"></i><span>Manage Jobs</span>
+            </a>
+            <a href="add-job.html" class="nav-item" data-page="add">
+                <i class="fa-solid fa-plus-circle"></i><span>Add New Job</span>
+            </a>
+            <div class="nav-label" style="margin-top:16px;">Website</div>
+            <a href="../jobs.html" class="nav-item" target="_blank">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Public Jobs Page</span>
+            </a>
+            <a href="../index.html" class="nav-item" target="_blank">
+                <i class="fa-solid fa-globe"></i><span>View Website</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" onclick="logout(); return false;">
+                <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div>
+                    <div class="topbar-title">Manage Administrators</div>
+                    <div class="topbar-subtitle">Secure access control & team management</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-user" id="topbar-user" onclick="toggleDropdown(event)">
+                    <div class="avatar" id="admin-avatar">A</div>
+                    <div class="user-info">
+                        <div class="name" id="admin-email">Admin</div>
+                        <div class="role">Super Admin</div>
+                    </div>
+                    <div class="user-dropdown-menu" id="user-dropdown">
+                        <a href="manage-admins.html" class="dropdown-item">
+                            <i class="fa-solid fa-users-gear"></i> Manage Admins
+                        </a>
+                        <button class="dropdown-item text-danger" onclick="logout()">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="page-content">
+            <div class="card" style="max-width: 860px; margin: 0 auto; margin-top: 40px;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 1px solid var(--border-color); padding: 24px 32px;">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="width: 48px; height: 48px; background: rgba(30,64,175,0.1); color: var(--primary-blue); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem;">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h2 style="margin: 0; font-size: 1.25rem; color: var(--primary-blue);">Secure Administrator Management</h2>
+                            <p style="margin: 4px 0 0 0; color: var(--text-muted); font-size: 0.9rem;">Adding or removing team members via Supabase Auth</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="padding: 32px;">
+                    <p style="color: var(--text-color); margin-bottom: 24px; line-height: 1.6;">
+                        Because Kangaroo HR uses a highly secure, serverless backend infrastructure, user creation is heavily protected. This prevents unauthorized users or bots from signing up and accessing this control panel.
+                    </p>
+
+                    <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 20px; display: flex; gap: 16px; margin-bottom: 32px;">
+                        <i class="fa-solid fa-circle-info" style="color: #3b82f6; font-size: 1.25rem; margin-top: 2px;"></i>
+                        <div>
+                            <strong style="color: #1e3a8a; display: block; margin-bottom: 4px;">Security Notice</strong>
+                            <span style="color: #1e40af; font-size: 0.95rem;">To maintain maximum security, new administrative accounts must be created directly through the Supabase Authentication Dashboard. You cannot invite users directly from this page without risking security exposures.</span>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 1.1rem; margin-bottom: 16px;"><i class="fa-solid fa-user-plus" style="color: var(--text-muted);"></i> How to Add a New Admin</h3>
+                    <ol style="color: var(--text-color); line-height: 1.8; margin-left: 20px; margin-bottom: 32px; padding-left: 10px;">
+                        <li>Click the button below to open your Supabase project.</li>
+                        <li>Navigate to <strong>Authentication</strong> &rarr; <strong>Users</strong> in the left menu.</li>
+                        <li>Click the green <strong>"Add User"</strong> button in the top right.</li>
+                        <li>Enter the new team member's email and a secure password.</li>
+                        <li>They can now log into this admin panel using those credentials!</li>
+                    </ol>
+
+                    <h3 style="font-size: 1.1rem; margin-bottom: 16px;"><i class="fa-solid fa-user-minus" style="color: var(--text-muted);"></i> How to Remove an Admin</h3>
+                    <ul style="color: var(--text-color); line-height: 1.8; margin-left: 20px; margin-bottom: 32px; padding-left: 10px; list-style-type: disc;">
+                        <li>In the same Supabase Authentication Dashboard, find the user's email.</li>
+                        <li>Click the three dots (`...`) on the right side of their row.</li>
+                        <li>Select <strong>"Delete User"</strong> to instantly revoke their access.</li>
+                    </ul>
+
+                    <div style="text-align: center; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border-color);">
+                        <a href="https://app.supabase.com/" target="_blank" class="btn btn-primary" style="padding: 12px 24px; font-size: 1rem; border-radius: 8px;">
+                            <i class="fa-solid fa-up-right-from-square"></i> Open Supabase Dashboard
+                        </a>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 12px;">(Opens in a new tab)</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        (async () => {
+            const session = await requireAuth();
+            if (!session) return;
+            await loadUserDisplay();
+        })();
+    </script>
+</body>
+</html>

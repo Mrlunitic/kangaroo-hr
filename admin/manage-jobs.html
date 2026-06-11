@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Jobs | Kangaroo HR Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/images/brand/logo.png" alt="Logo">
+            <div class="sidebar-logo-text">
+                <div class="brand">Kangaroo HR</div>
+                <div class="sub">Admin Panel</div>
+            </div>
+            <span class="sidebar-badge">ADMIN</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Main Menu</div>
+            <a href="dashboard.html" class="nav-item" data-page="dashboard">
+                <i class="fa-solid fa-gauge-high"></i><span>Overview</span>
+            </a>
+            <a href="manage-jobs.html" class="nav-item active" data-page="manage">
+                <i class="fa-solid fa-briefcase"></i><span>Manage Jobs</span>
+            </a>
+            <a href="add-job.html" class="nav-item" data-page="add">
+                <i class="fa-solid fa-plus-circle"></i><span>Add New Job</span>
+            </a>
+            <div class="nav-label" style="margin-top:16px;">Website</div>
+            <a href="../jobs.html" class="nav-item" target="_blank">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Public Jobs Page</span>
+            </a>
+            <a href="../index.html" class="nav-item" target="_blank">
+                <i class="fa-solid fa-globe"></i><span>View Website</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" onclick="logout(); return false;">
+                <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div>
+                    <div class="topbar-title">Manage Jobs</div>
+                    <div class="topbar-subtitle">Create, edit and delete job listings</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <a href="add-job.html" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-plus"></i> Add New Job
+                </a>
+                <div class="topbar-user" id="topbar-user" onclick="toggleDropdown(event)">
+                    <div class="avatar" id="admin-avatar">A</div>
+                    <div class="user-info">
+                        <div class="name" id="admin-email">Admin</div>
+                        <div class="role">Super Admin</div>
+                    </div>
+                    <div class="user-dropdown-menu" id="user-dropdown">
+                        <a href="manage-admins.html" class="dropdown-item">
+                            <i class="fa-solid fa-users-gear"></i> Manage Admins
+                        </a>
+                        <button class="dropdown-item text-danger" onclick="logout()">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-list"></i>
+                        All Job Listings (<span id="job-count">0</span>)
+                    </div>
+                    <div class="table-toolbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="search-input" placeholder="Search by title...">
+                        </div>
+                        <select id="status-filter" style="min-width:130px; padding:10px 14px;">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="jobs-container">
+                    <div style="padding:60px; text-align:center;"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        let allJobs = [];
+
+        (async () => {
+            const session = await requireAuth();
+            if (!session) return;
+            await loadUserDisplay();
+            await loadJobs();
+        })();
+
+        async function loadJobs() {
+            try {
+                allJobs = await fetchAllJobs();
+                renderJobs(allJobs);
+            } catch (err) {
+                showToast('Failed to load jobs: ' + err.message, 'error');
+                document.getElementById('jobs-container').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h3>Error Loading Jobs</h3>
+                        <p>${err.message}</p>
+                    </div>`;
+            }
+        }
+
+        function renderJobs(jobs) {
+            document.getElementById('job-count').textContent = jobs.length;
+            const container = document.getElementById('jobs-container');
+
+            if (!jobs.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <h3>No jobs found</h3>
+                        <p>No jobs match your search. Try adjusting the filters.</p>
+                        <a href="add-job.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add First Job</a>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:56px;">Image</th>
+                                <th>Job Title</th>
+                                <th>Location</th>
+                                <th>Vacancies</th>
+                                <th>Status</th>
+                                <th>Posted</th>
+                                <th style="text-align:center;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobs-tbody">
+                            ${jobs.map(job => renderJobRow(job)).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+
+        function renderJobRow(job) {
+            return `
+                <tr id="row-${job.id}">
+                    <td>
+                        ${job.image_url
+                            ? `<img class="job-img" src="${job.image_url}" alt="${job.title}" onerror="this.style.display='none'">`
+                            : `<div class="job-img-placeholder"><i class="fa-solid fa-image"></i></div>`}
+                    </td>
+                    <td>
+                        <div class="job-title-cell">
+                            <div class="title">${job.title}</div>
+                            <div class="location" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${(job.description || '').replace(/<[^>]*>/g, '').substring(0, 60)}${(job.description || '').length > 60 ? '…' : ''}</div>
+                        </div>
+                    </td>
+                    <td><i class="fa-solid fa-location-dot" style="color:var(--text-muted);margin-right:5px;"></i>${job.location || '—'}</td>
+                    <td><strong style="font-size:1.1rem;">${job.vacancies || 0}</strong></td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <label class="toggle-switch" title="Toggle status">
+                                <input type="checkbox" ${job.status === 'active' ? 'checked' : ''} onchange="handleToggle('${job.id}', '${job.status}', this)">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="badge ${job.status === 'active' ? 'badge-active' : 'badge-inactive'}" id="badge-${job.id}">
+                                <span class="badge-dot"></span>${job.status}
+                            </span>
+                        </div>
+                    </td>
+                    <td style="color:var(--text-muted);font-size:0.82rem;">${formatDate(job.created_at)}</td>
+                    <td>
+                        <div class="action-group" style="justify-content:center;">
+                            <a href="add-job.html?id=${job.id}" class="btn btn-secondary btn-sm" title="Edit job">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                            </a>
+                            <button class="btn btn-danger btn-sm" onclick="handleDelete('${job.id}', '${job.title.replace(/'/g, "\\'")}')" title="Delete job">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+        }
+
+        // Search & Filter
+        let searchTimeout;
+        document.getElementById('search-input').addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => applyFilters(), 300);
+        });
+
+        document.getElementById('status-filter').addEventListener('change', applyFilters);
+
+        function applyFilters() {
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const status = document.getElementById('status-filter').value;
+            const filtered = allJobs.filter(job => {
+                const matchSearch = !search || job.title.toLowerCase().includes(search) || (job.location || '').toLowerCase().includes(search);
+                const matchStatus = !status || job.status === status;
+                return matchSearch && matchStatus;
+            });
+            renderJobs(filtered);
+        }
+
+        // Toggle Status
+        async function handleToggle(id, currentStatus, checkbox) {
+            checkbox.disabled = true;
+            try {
+                const updated = await toggleJobStatus(id, currentStatus);
+                // Update in allJobs array
+                const job = allJobs.find(j => j.id === id);
+                if (job) job.status = updated.status;
+
+                const badge = document.getElementById('badge-' + id);
+                if (badge) {
+                    badge.className = `badge ${updated.status === 'active' ? 'badge-active' : 'badge-inactive'}`;
+                    badge.innerHTML = `<span class="badge-dot"></span>${updated.status}`;
+                }
+                showToast(`Job marked as ${updated.status}`, 'success');
+            } catch (err) {
+                checkbox.checked = !checkbox.checked; // revert
+                showToast('Failed to update status: ' + err.message, 'error');
+            }
+            checkbox.disabled = false;
+        }
+
+        // Delete
+        function handleDelete(id, title) {
+            showConfirmModal({
+                title: 'Delete Job Listing',
+                message: `Are you sure you want to permanently delete "${title}"? This action cannot be undone.`,
+                confirmText: 'Yes, Delete',
+                confirmClass: 'btn-danger',
+                icon: '🗑️',
+                onConfirm: async () => {
+                    try {
+                        showLoading('Deleting job...');
+                        await deleteJob(id);
+                        allJobs = allJobs.filter(j => j.id !== id);
+                        applyFilters();
+                        hideLoading();
+                        showToast('Job deleted successfully', 'success');
+                    } catch (err) {
+                        hideLoading();
+                        showToast('Delete failed: ' + err.message, 'error');
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

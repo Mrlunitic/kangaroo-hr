@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Add Job | Kangaroo HR Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Quill Rich Text Editor -->
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <style>
+        .ql-toolbar.ql-snow {
+            border: 1.5px solid var(--border-color);
+            border-bottom: none;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            background: #f8fafc;
+        }
+
+        .ql-container.ql-snow {
+            border: 1.5px solid var(--border-color);
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .ql-editor {
+            min-height: 200px;
+        }
+
+        .ql-editor.ql-blank::before {
+            font-style: normal;
+            color: var(--text-muted);
+        }
+
+        .form-card {
+            max-width: 860px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/images/brand/logo.png" alt="Logo">
+            <div class="sidebar-logo-text">
+                <div class="brand">Kangaroo HR</div>
+                <div class="sub">Admin Panel</div>
+            </div>
+            <span class="sidebar-badge">ADMIN</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Main Menu</div>
+            <a href="dashboard.html" class="nav-item" data-page="dashboard">
+                <i class="fa-solid fa-gauge-high"></i><span>Overview</span>
+            </a>
+            <a href="manage-jobs.html" class="nav-item" data-page="manage">
+                <i class="fa-solid fa-briefcase"></i><span>Manage Jobs</span>
+            </a>
+            <a href="add-job.html" class="nav-item active" data-page="add">
+                <i class="fa-solid fa-plus-circle"></i><span>Add New Job</span>
+            </a>
+            <div class="nav-label" style="margin-top:16px;">Website</div>
+            <a href="../jobs.html" class="nav-item" target="_blank">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Public Jobs Page</span>
+            </a>
+            <a href="../index.html" class="nav-item" target="_blank">
+                <i class="fa-solid fa-globe"></i><span>View Website</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" onclick="logout(); return false;">
+                <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div>
+                    <div class="topbar-title" id="topbar-title">Add New Job</div>
+                    <div class="topbar-subtitle">Fill in the details for the job listing</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <a href="manage-jobs.html" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Jobs
+                </a>
+                <div class="topbar-user" id="topbar-user" onclick="toggleDropdown(event)">
+                    <div class="avatar" id="admin-avatar">A</div>
+                    <div class="user-info">
+                        <div class="name" id="admin-email">Admin</div>
+                        <div class="role">Super Admin</div>
+                    </div>
+                    <div class="user-dropdown-menu" id="user-dropdown">
+                        <a href="manage-admins.html" class="dropdown-item">
+                            <i class="fa-solid fa-users-gear"></i> Manage Admins
+                        </a>
+                        <button class="dropdown-item text-danger" onclick="logout()">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="card form-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-file-circle-plus" id="form-icon"></i>
+                        <span id="form-heading">New Job Listing</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form id="job-form">
+                        <!-- Basic Details -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="title">Job Title <span class="required">*</span></label>
+                                <input type="text" id="title" name="title" placeholder="e.g. Civil Engineer" required
+                                    maxlength="150">
+                            </div>
+                            <div class="form-group">
+                                <label for="vacancies">Number of Vacancies <span class="required">*</span></label>
+                                <input type="number" id="vacancies" name="vacancies" placeholder="e.g. 5" min="1"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="country">Country <span class="required">*</span></label>
+                                <select id="country" name="country" required>
+                                    <option value="">Select Country</option>
+                                    <option>UAE</option>
+                                    <option>Saudi Arabia</option>
+                                    <option>Qatar</option>
+                                    <option>Oman</option>
+                                    <option>Bahrain</option>
+                                    <option>Kuwait</option>
+                                    <option>Malaysia</option>
+                                    <option>Singapore</option>
+                                    <option>Japan</option>
+                                    <option>South Korea</option>
+                                    <option>Poland</option>
+                                    <option>Romania</option>
+                                    <option>Portugal</option>
+                                    <option>Malta</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City / Place</label>
+                                <input type="text" id="city" name="city" placeholder="e.g. Dubai, Abu Dhabi">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="status">Job Status <span class="required">*</span></label>
+                                <select id="status" name="status" required>
+                                    <option value="active">Active (Visible to public)</option>
+                                    <option value="inactive">Inactive (Hidden from public)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label>Job Description <span class="required">*</span></label>
+                            <div id="quill-editor"></div>
+                            <input type="hidden" id="description" name="description">
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="form-group">
+                            <label>Job Image</label>
+                            <div class="file-upload-area" id="upload-area">
+                                <input type="file" id="image-file" accept="image/jpeg,image/png,image/webp,image/gif"
+                                    style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;">
+                                <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <div class="upload-text">Drag & drop or <span>browse to upload</span></div>
+                                <div class="upload-hint">JPG, PNG, WEBP — Max 5MB</div>
+                            </div>
+                            <div class="image-preview" id="image-preview">
+                                <div
+                                    style="display:flex; align-items:center; gap:12px; margin-top:12px; padding:12px; background:var(--main-bg); border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+                                    <img id="preview-img" src="" alt="Preview"
+                                        style="width:80px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--border-color);">
+                                    <div>
+                                        <div id="preview-name" style="font-weight:600;font-size:0.85rem;"></div>
+                                        <div id="preview-size"
+                                            style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;"></div>
+                                    </div>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="clearImage()"
+                                        style="margin-left:auto;">
+                                        <i class="fa-solid fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Current image (for edit mode) -->
+                            <div id="current-image-section" style="display:none; margin-top:12px;">
+                                <label style="font-size:0.8rem;color:var(--text-muted);">Current Image:</label>
+                                <div
+                                    style="display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px;background:var(--main-bg);border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                                    <img id="current-img" src="" alt="Current"
+                                        style="width:80px;height:60px;object-fit:cover;border-radius:8px;">
+                                    <span style="font-size:0.82rem;color:var(--text-secondary);">Upload a new image
+                                        above to replace this.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div
+                            style="display:flex; gap:12px; align-items:center; padding-top:16px; border-top:1px solid var(--border-color); margin-top:8px;">
+                            <button type="submit" class="btn btn-primary" id="submit-btn">
+                                <i class="fa-solid fa-floppy-disk"></i> <span id="submit-text">Save Job Listing</span>
+                            </button>
+                            <a href="manage-jobs.html" class="btn btn-secondary">
+                                <i class="fa-solid fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        let editJobId = null;
+        let existingImageUrl = null;
+
+        // Initialize Quill editor
+        const quill = new Quill('#quill-editor', {
+            theme: 'snow',
+            placeholder: 'Describe the job requirements, responsibilities, qualifications, salary info, and any other relevant details...',
+            modules: {
+                toolbar: [
+                    [{ 'header': [2, 3, false] }],
+                    ['bold', 'italic', 'underline'],
+                    [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                    ['link'],
+                    ['clean']
+                ]
+            }
+        });
+
+        (async () => {
+            const session = await requireAuth();
+            if (!session) return;
+            await loadUserDisplay();
+
+            editJobId = getURLParam('id');
+            if (editJobId) {
+                // Edit mode
+                document.getElementById('page-title').textContent = 'Edit Job | Kangaroo HR Admin';
+                document.getElementById('topbar-title').textContent = 'Edit Job Listing';
+                document.getElementById('form-icon').className = 'fa-solid fa-pen-to-square';
+                document.getElementById('form-heading').textContent = 'Edit Job Listing';
+                document.getElementById('submit-text').textContent = 'Update Job';
+                await loadJobForEdit(editJobId);
+            }
+        })();
+
+        async function loadJobForEdit(id) {
+            showLoading('Loading job data...');
+            try {
+                const job = await fetchJob(id);
+                document.getElementById('title').value = job.title || '';
+                document.getElementById('vacancies').value = job.vacancies || '';
+                document.getElementById('status').value = job.status || 'active';
+                document.getElementById('city').value = (job.location || '').split(',')[0].trim();
+
+                // Try to match country
+                const locationParts = (job.location || '').split(',');
+                const country = locationParts.length > 1 ? locationParts[locationParts.length - 1].trim() : locationParts[0].trim();
+                const countrySelect = document.getElementById('country');
+                for (let opt of countrySelect.options) {
+                    if (opt.value === country || opt.text === country) {
+                        countrySelect.value = opt.value;
+                        break;
+                    }
+                }
+
+                // Set description in Quill
+                if (job.description) {
+                    quill.root.innerHTML = job.description;
+                }
+
+                // Show current image
+                if (job.image_url) {
+                    existingImageUrl = job.image_url;
+                    document.getElementById('current-img').src = job.image_url;
+                    document.getElementById('current-image-section').style.display = 'block';
+                }
+                hideLoading();
+            } catch (err) {
+                hideLoading();
+                showToast('Failed to load job: ' + err.message, 'error');
+            }
+        }
+
+        // Image file handling
+        document.getElementById('image-file').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Image must be under 5MB', 'error');
+                this.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('preview-img').src = e.target.result;
+                document.getElementById('preview-name').textContent = file.name;
+                document.getElementById('preview-size').textContent = (file.size / 1024).toFixed(1) + ' KB';
+                document.getElementById('image-preview').classList.add('show');
+                document.getElementById('upload-area').style.opacity = '0.5';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function clearImage() {
+            document.getElementById('image-file').value = '';
+            document.getElementById('image-preview').classList.remove('show');
+            document.getElementById('upload-area').style.opacity = '1';
+        }
+
+        // Drag & Drop animation
+        const uploadArea = document.getElementById('upload-area');
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => { e.preventDefault(); uploadArea.classList.remove('dragover'); });
+
+        // Form submission
+        document.getElementById('job-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const description = quill.root.innerHTML;
+            if (quill.getText().trim().length < 10) {
+                showToast('Please provide a job description (at least 10 characters)', 'warning');
+                return;
+            }
+
+            const title = document.getElementById('title').value.trim();
+            const vacancies = parseInt(document.getElementById('vacancies').value);
+            const status = document.getElementById('status').value;
+            const city = document.getElementById('city').value.trim();
+            const country = document.getElementById('country').value;
+            const location = city ? `${city}, ${country}` : country;
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+            try {
+                let image_url = existingImageUrl || null;
+
+                // Upload new image if provided
+                const imageFile = document.getElementById('image-file').files[0];
+                if (imageFile) {
+                    showLoading('Uploading image...');
+                    image_url = await uploadImage(imageFile);
+                    hideLoading();
+                }
+
+                const jobData = { title, description, image_url, vacancies, location, status };
+
+                if (editJobId) {
+                    showLoading('Updating job...');
+                    await updateJob(editJobId, jobData);
+                    hideLoading();
+                    showToast('Job updated successfully! ✅', 'success');
+                } else {
+                    showLoading('Creating job...');
+                    await createJob(jobData);
+                    hideLoading();
+                    showToast('Job created successfully! 🎉', 'success');
+                    document.getElementById('job-form').reset();
+                    quill.setContents([]);
+                    clearImage();
+                }
+
+                setTimeout(() => { window.location.href = 'manage-jobs.html'; }, 1200);
+            } catch (err) {
+                hideLoading();
+                showToast('Error: ' + err.message, 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> <span>' + (editJobId ? 'Update Job' : 'Save Job Listing') + '</span>';
+            }
+        });
+    </script>
+</body>
+
+</html>
