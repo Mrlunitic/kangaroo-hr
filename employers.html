@@ -1,35 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For Employers | Kangaroo Human Resources Pvt. Ltd.</title>
-    <meta name="description" content="Discover why global employers choose Kangaroo Human Resources for their recruitment needs and explore our streamlined hiring process from demand letter to deployment.">
+    <meta name="description"
+        content="Discover why global employers choose Kangaroo Human Resources for their recruitment needs and explore our streamlined hiring process from demand letter to deployment.">
     <link rel="stylesheet" href="styles/global.css">
 </head>
+
 <body>
     <!-- Top Bar -->
     <div class="top-bar">
         <div class="container top-bar-container">
             <div class="top-bar-contact">
-                <span><i class="fa-solid fa-phone"></i> 014565882/4565885</span>
-                <span><i class="fa-solid fa-envelope"></i> info@kangaroohrs.com / khrkathmandu@gmail.com</span>
-                <span><i class="fa-solid fa-location-dot"></i> Battisputli, Kathmandu</span>
+                <span><i class="fa-solid fa-phone"></i> <a href="tel:014565882"
+                        style="color: inherit; text-decoration: none;">014565882</a> / <a href="tel:014565885"
+                        style="color: inherit; text-decoration: none;">4565885</a></span>
+                <span><i class="fa-solid fa-envelope"></i> <a href="mailto:info@kangaroohrs.com"
+                        style="color: inherit; text-decoration: none;">info@kangaroohrs.com</a></span>
+                <span><i class="fa-solid fa-location-dot"></i> <span data-i18n="con_office_addr1">Bhimsengola Mandir,
+                        Chandra Giri Marga, Battisputali-09, Kathmandu</span></span>
             </div>
-                        <div class="top-bar-right">
+            <div class="top-bar-right">
                 <div class="social-links-small" style="display:flex; gap: 10px;">
-                    <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@kangaroohr" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"
+                        style="color: #CBD5E1;"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@kangaroohr" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-tiktok"></i></a>
                 </div>
-                                                                <div class="language-switcher" style="display:flex; align-items:center;">
-                    <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English" onclick="changeLanguage('en')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
-                    <img src="https://flagcdn.com/w40/np.png" alt="Nepali" title="Nepali" onclick="changeLanguage('np')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
-                    <img src="https://flagcdn.com/w40/ae.png" alt="Arabic" title="Arabic" onclick="changeLanguage('ar')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
-                    <img src="https://flagcdn.com/w40/my.png" alt="Malay" title="Malay" onclick="changeLanguage('ms')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
+                <div class="custom-lang-selector" id="topbar-lang-selector">
+                    <button type="button" class="lang-selector-btn" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Select language">
+                        <i class="fa-solid fa-globe"></i>
+                        <span class="selected-lang-label">English</span>
+                        <i class="fa-solid fa-chevron-down lang-chevron"></i>
+                    </button>
+                    <ul class="lang-dropdown" role="menu">
+                        <li role="none"><button type="button" role="menuitem" class="lang-item selected"
+                                data-lang="en">English</button></li>
+                        <li role="none"><button type="button" role="menuitem" class="lang-item"
+                                data-lang="ne">नेपाली</button></li>
+                        <li role="none"><button type="button" role="menuitem" class="lang-item"
+                                data-lang="ar">العربية</button></li>
+                        <li role="none"><button type="button" role="menuitem" class="lang-item" data-lang="ms">Bahasa
+                                Melayu</button></li>
+                    </ul>
                 </div>
-                            </div>
+            </div>
         </div>
     </div>
 
@@ -75,48 +98,75 @@
         <div class="container">
             <div class="section-title fade-up">
                 <h2 data-i18n="emp_process_title">Our Streamlined Hiring Process</h2>
-                <p data-i18n="emp_process_subtitle">We've optimized our recruitment lifecycle to ensure speed without compromising on candidate quality.</p>
+                <p data-i18n="emp_process_subtitle">We've optimized our recruitment lifecycle to ensure speed without
+                    compromising on candidate quality.</p>
             </div>
-            
+
             <div style="position: relative; max-width: 800px; margin: 0 auto;">
                 <!-- Step 1 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">1</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        1</div>
                     <div>
                         <h3 data-i18n="emp_step1_title" style="margin-bottom: 10px;">Demand Letter Authorization</h3>
-                        <p data-i18n="emp_step1_desc" style="color: var(--text-light); font-size: 0.95rem;">The employer provides the official Demand Letter, Power of Attorney, and Employment Contract authorized by the local Chamber of Commerce and Nepal Embassy.</p>
+                        <p data-i18n="emp_step1_desc" style="color: var(--text-light); font-size: 0.95rem;">The employer
+                            provides the official Demand Letter, Power of Attorney, and Employment Contract authorized
+                            by the local Chamber of Commerce and Nepal Embassy.</p>
                     </div>
                 </div>
                 <!-- Step 2 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">2</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        2</div>
                     <div>
                         <h3 data-i18n="emp_step2_title" style="margin-bottom: 10px;">Candidate Sourcing & Screening</h3>
-                        <p data-i18n="emp_step2_desc" style="color: var(--text-light); font-size: 0.95rem;">Upon labor department pre-approval, we advertise and headhunt. Our recruiters conduct rigorous initial screenings to shortlist candidates matching your criteria.</p>
+                        <p data-i18n="emp_step2_desc" style="color: var(--text-light); font-size: 0.95rem;">Upon labor
+                            department pre-approval, we advertise and headhunt. Our recruiters conduct rigorous initial
+                            screenings to shortlist candidates matching your criteria.</p>
                     </div>
                 </div>
                 <!-- Step 3 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">3</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        3</div>
                     <div>
                         <h3 data-i18n="emp_step3_title" style="margin-bottom: 10px;">Interview Coordination</h3>
-                        <p data-i18n="emp_step3_desc" style="color: var(--text-light); font-size: 0.95rem;">We arrange final interviews via video conferencing or locally at our highly-equipped trade testing centers for your delegates.</p>
+                        <p data-i18n="emp_step3_desc" style="color: var(--text-light); font-size: 0.95rem;">We arrange
+                            final interviews via video conferencing or locally at our highly-equipped trade testing
+                            centers for your delegates.</p>
                     </div>
                 </div>
                 <!-- Step 4 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">4</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        4</div>
                     <div>
-                        <h3 data-i18n="emp_step4_title" style="margin-bottom: 10px;">Documentation & Visa Processing</h3>
-                        <p data-i18n="emp_step4_desc" style="color: var(--text-light); font-size: 0.95rem;">Selected candidates undergo GAMCA medical tests. We then process the visas and handle all government labor clearances expeditiously.</p>
+                        <h3 data-i18n="emp_step4_title" style="margin-bottom: 10px;">Documentation & Visa Processing
+                        </h3>
+                        <p data-i18n="emp_step4_desc" style="color: var(--text-light); font-size: 0.95rem;">Selected
+                            candidates undergo GAMCA medical tests. We then process the visas and handle all government
+                            labor clearances expeditiously.</p>
                     </div>
                 </div>
                 <!-- Step 5 -->
-                <div class="fade-up" style="display: flex; gap: 20px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--accent-yellow); color: var(--dark-blue); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">5</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--accent-yellow); color: var(--dark-blue); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        5</div>
                     <div>
                         <h3 data-i18n="emp_step5_title" style="margin-bottom: 10px;">Deployment</h3>
-                        <p data-i18n="emp_step5_desc" style="color: var(--text-light); font-size: 0.95rem;">We organize pre-departure orientations, arrange ticketing, and ensure candidates arrive at the destination country on schedule, fully prepared.</p>
+                        <p data-i18n="emp_step5_desc" style="color: var(--text-light); font-size: 0.95rem;">We organize
+                            pre-departure orientations, arrange ticketing, and ensure candidates arrive at the
+                            destination country on schedule, fully prepared.</p>
                     </div>
                 </div>
             </div>
@@ -127,28 +177,76 @@
     <section class="section">
         <div class="container fade-up">
             <div class="section-title">
-                <h2>Terms & Conditions of Service</h2>
-                <p>Standard operating procedures governing the partnership between the Employer (First Party) and Kangaroo Human Resources (Second Party).</p>
+                <h2 data-i18n="tc_title">Terms & Conditions of Service</h2>
+                <p data-i18n="tc_subtitle">Standard operating procedures governing the partnership between the Employer
+                    (First Party) and Kangaroo Human Resources (Second Party).</p>
             </div>
-            
-            <div style="background: var(--white); border-radius: 8px; border: 1px solid var(--border-color); box-shadow: var(--shadow); padding: 40px; max-width: 900px; margin: 0 auto;">
+
+            <div
+                style="background: var(--white); border-radius: 8px; border: 1px solid var(--border-color); box-shadow: var(--shadow); padding: 40px; max-width: 900px; margin: 0 auto;">
                 <ol style="color: var(--text-dark); line-height: 1.8; padding-left: 20px; font-size: 0.95rem;">
-                    <li style="margin-bottom: 12px;"><strong>Demand Letter:</strong> The First Party shall issue a Demand Letter to the Second Party mentioning the number of workers required, their salary rate, and other services.</li>
-                    <li style="margin-bottom: 12px;"><strong>Free Service:</strong> Both parties should provide free employment services to deserving candidates, including free visa and free tickets.</li>
-                    <li style="margin-bottom: 12px;"><strong>Government Approval:</strong> Both parties shall obtain approval from their respective governments to import, recruit, and supply workers as per the rules of both countries. In case of any conflict between government rules and this contract, this agreement shall be deemed null and void.</li>
-                    <li style="margin-bottom: 12px;"><strong>Visa & Documentation:</strong> The First Party shall provide visa/NOC/work permits from government authorities along with all necessary documents. If a visa is not issued due to changes in government policies, the First Party shall be responsible for the recruitment expenses.</li>
-                    <li style="margin-bottom: 12px;"><strong>Earnings:</strong> Workers' monthly earnings shall be as stated in the attached Demand Letter for each category.</li>
-                    <li style="margin-bottom: 12px;"><strong>Medical Clearance:</strong> The Second Party must ensure all workers are medically examined by an authorized doctor (G.C.C./Nepal). Candidates must have valid medical certificates confirming they are free from diseases such as AIDS, TB, or other infectious diseases. Original medical reports and passport copies must be submitted.</li>
-                    <li style="margin-bottom: 12px;"><strong>Worker Reception:</strong> The First Party is responsible for receiving workers at the airport as per the validity of their visa.</li>
-                    <li style="margin-bottom: 12px;"><strong>Recruitment Timeline:</strong> The Second Party, as the supplier, is responsible for recruiting workers from Nepal as per required trade specifications, or inviting the First Party (or representative) for recruitment within 45 days from receipt of visa and required documents.</li>
-                    <li style="margin-bottom: 12px;"><strong>Compensation & Insurance:</strong> The First Party agrees to provide compensation in case of worker death or injury and bear the cost of transporting the deceased body to Nepal as per labor laws.</li>
-                    <li style="margin-bottom: 12px;"><strong>Probation Period:</strong> A three-month probation period applies to all workers. If found unsuitable, workers may be terminated and repatriated at their own cost, borne by the Second Party.</li>
-                    <li style="margin-bottom: 12px;"><strong>Testing & Interviews:</strong> Workers will be interviewed and tested by the employer's representative.</li>
-                    <li style="margin-bottom: 12px;"><strong>Process Assistance:</strong> The Second Party shall assist workers with immigration formalities, medical tests, visa stamping, and other related processes.</li>
-                    <li style="margin-bottom: 12px;"><strong>Accommodation & Needs:</strong> The First Party will provide workers with free shared accommodation, food, and necessary amenities, including medical and insurance coverage.</li>
-                    <li style="margin-bottom: 12px;"><strong>Supply Guarantee:</strong> The First Party agrees to contract the Second Party to supply Nepali manpower (skilled, semi-skilled, unskilled), with numbers and qualifications specified via task orders.</li>
-                    <li style="margin-bottom: 12px;"><strong>Notification:</strong> The First Party shall notify the Second Party of personnel requirements via letter, cable, or telex, including job descriptions, salaries, terms, and mobilization dates.</li>
-                    <li style="margin-bottom: 0;"><strong>Final Selection:</strong> The Second Party shall shortlist qualified candidates and notify the First Party for final selection. The First Party may send representatives or authorize the Second Party to complete selection and deployment with full guarantee.</li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_1_t">Demand Letter:</strong> <span
+                            data-i18n="tc_1_d">The First Party shall issue a Demand Letter to the Second Party
+                            mentioning the number of workers required, their salary rate, and other services.</span>
+                    </li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_2_t">Free Service:</strong> <span
+                            data-i18n="tc_2_d">Both parties should provide free employment services to deserving
+                            candidates, including free visa and free tickets.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_3_t">Government Approval:</strong> <span
+                            data-i18n="tc_3_d">Both parties shall obtain approval from their respective governments to
+                            import, recruit, and supply workers as per the rules of both countries. In case of any
+                            conflict between government rules and this contract, this agreement shall be deemed null and
+                            void.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_4_t">Visa & Documentation:</strong> <span
+                            data-i18n="tc_4_d">The First Party shall provide visa/NOC/work permits from government
+                            authorities along with all necessary documents. If a visa is not issued due to changes in
+                            government policies, the First Party shall be responsible for the recruitment
+                            expenses.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_5_t">Earnings:</strong> <span
+                            data-i18n="tc_5_d">Workers' monthly earnings shall be as stated in the attached Demand
+                            Letter for each category.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_6_t">Medical Clearance:</strong> <span
+                            data-i18n="tc_6_d">The Second Party must ensure all workers are medically examined by an
+                            authorized doctor (G.C.C./Nepal). Candidates must have valid medical certificates confirming
+                            they are free from diseases such as AIDS, TB, or other infectious diseases. Original medical
+                            reports and passport copies must be submitted.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_7_t">Worker Reception:</strong> <span
+                            data-i18n="tc_7_d">The First Party is responsible for receiving workers at the airport as
+                            per the validity of their visa.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_8_t">Recruitment Timeline:</strong> <span
+                            data-i18n="tc_8_d">The Second Party, as the supplier, is responsible for recruiting workers
+                            from Nepal as per required trade specifications, or inviting the First Party (or
+                            representative) for recruitment within 45 days from receipt of visa and required
+                            documents.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_9_t">Compensation & Insurance:</strong> <span
+                            data-i18n="tc_9_d">The First Party agrees to provide compensation in case of worker death or
+                            injury and bear the cost of transporting the deceased body to Nepal as per labor
+                            laws.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_10_t">Probation Period:</strong> <span
+                            data-i18n="tc_10_d">A three-month probation period applies to all workers. If found
+                            unsuitable, workers may be terminated and repatriated at their own cost, borne by the Second
+                            Party.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_11_t">Testing & Interviews:</strong> <span
+                            data-i18n="tc_11_d">Workers will be interviewed and tested by the employer's
+                            representative.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_12_t">Process Assistance:</strong> <span
+                            data-i18n="tc_12_d">The Second Party shall assist workers with immigration formalities,
+                            medical tests, visa stamping, and other related processes.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_13_t">Accommodation & Needs:</strong> <span
+                            data-i18n="tc_13_d">The First Party will provide workers with free shared accommodation,
+                            food, and necessary amenities, including medical and insurance coverage.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_14_t">Supply Guarantee:</strong> <span
+                            data-i18n="tc_14_d">The First Party agrees to contract the Second Party to supply Nepali
+                            manpower (skilled, semi-skilled, unskilled), with numbers and qualifications specified via
+                            task orders.</span></li>
+                    <li style="margin-bottom: 12px;"><strong data-i18n="tc_15_t">Notification:</strong> <span
+                            data-i18n="tc_15_d">The First Party shall notify the Second Party of personnel requirements
+                            via letter, cable, or telex, including job descriptions, salaries, terms, and mobilization
+                            dates.</span></li>
+                    <li style="margin-bottom: 0;"><strong data-i18n="tc_16_t">Final Selection:</strong> <span
+                            data-i18n="tc_16_d">The Second Party shall shortlist qualified candidates and notify the
+                            First Party for final selection. The First Party may send representatives or authorize the
+                            Second Party to complete selection and deployment with full guarantee.</span></li>
                 </ol>
             </div>
         </div>
@@ -157,41 +255,54 @@
     <!-- Request Workforce Form -->
     <section class="section" id="request-form">
         <div class="container fade-up">
-            <div style="max-width: 800px; margin: 0 auto; background: var(--white); border-radius: 8px; padding: 50px; box-shadow: var(--shadow); border-top: 4px solid var(--accent-yellow);">
+            <div
+                style="max-width: 800px; margin: 0 auto; background: var(--white); border-radius: 8px; padding: 50px; box-shadow: var(--shadow); border-top: 4px solid var(--accent-yellow);">
                 <div class="section-title" style="margin-bottom: 30px;">
                     <h2 data-i18n="emp_form_title">Request Workforce</h2>
-                    <p data-i18n="emp_form_subtitle" style="font-size: 1rem;">Fill out this form to initiate your recruitment request. Our account managers will get back to you within 24 hours.</p>
+                    <p data-i18n="emp_form_subtitle" style="font-size: 1rem;">Fill out this form to initiate your
+                        recruitment request. Our account managers will get back to you within 24 hours.</p>
                 </div>
                 <form action="https://formsubmit.co/info@kangaroohrs.com" method="POST">
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
                         <div class="form-group">
                             <label for="company" data-i18n="company_label">Company Name *</label>
-                            <input type="text" id="company" name="company" class="form-control" required placeholder="Your Company Ltd." data-i18n-placeholder="emp_form_company_ph">
+                            <input type="text" id="company" name="company" class="form-control" required
+                                placeholder="Your Company Ltd." data-i18n-placeholder="emp_form_company_ph">
                         </div>
                         <div class="form-group">
                             <label for="contact_person" data-i18n="contact_person_label">Contact Person *</label>
-                            <input type="text" id="contact_person" name="contact_person" class="form-control" required placeholder="John Doe" data-i18n-placeholder="emp_form_name_ph">
+                            <input type="text" id="contact_person" name="contact_person" class="form-control" required
+                                placeholder="John Doe" data-i18n-placeholder="emp_form_name_ph">
                         </div>
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
                         <div class="form-group">
                             <label for="email" data-i18n="email_label">Email Address *</label>
-                            <input type="email" id="email" name="email" class="form-control" required placeholder="company@example.com" data-i18n-placeholder="emp_form_email_ph">
+                            <input type="email" id="email" name="email" class="form-control" required
+                                placeholder="company@example.com" data-i18n-placeholder="emp_form_email_ph">
                         </div>
                         <div class="form-group">
                             <label for="phone" data-i18n="phone_label">Phone / WhatsApp *</label>
-                            <input type="tel" id="phone" name="phone" class="form-control" required placeholder="+1 234 567 8900" data-i18n-placeholder="emp_form_phone_ph">
+                            <input type="tel" id="phone" name="phone" class="form-control" required
+                                placeholder="+1 234 567 8900" data-i18n-placeholder="emp_form_phone_ph">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="country" data-i18n="country_label">Company Location (Country) *</label>
-                        <input type="text" id="country" name="country" class="form-control" required placeholder="E.g. UAE" data-i18n-placeholder="emp_form_country_ph">
+                        <input type="text" id="country" name="country" class="form-control" required
+                            placeholder="E.g. UAE" data-i18n-placeholder="emp_form_country_ph">
                     </div>
                     <div class="form-group">
-                        <label for="requirements" data-i18n="requirements_label">Manpower Requirements (Positions & Quantities) *</label>
-                        <textarea id="requirements" name="requirements" class="form-control" rows="5" required placeholder="Please list the categories and approximate number of workers required..." data-i18n-placeholder="emp_form_req_ph"></textarea>
+                        <label for="requirements" data-i18n="requirements_label">Manpower Requirements (Positions &
+                            Quantities) *</label>
+                        <textarea id="requirements" name="requirements" class="form-control" rows="5" required
+                            placeholder="Please list the categories and approximate number of workers required..."
+                            data-i18n-placeholder="emp_form_req_ph"></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 15px;"><span data-i18n="emp_form_submit">Send Request</span> <i class="fa-solid fa-paper-plane" style="margin-left: 8px;"></i></button>
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 15px;"><span
+                            data-i18n="emp_form_submit">Send Request</span> <i class="fa-solid fa-paper-plane"
+                            style="margin-left: 8px;"></i></button>
                 </form>
             </div>
         </div>
@@ -204,78 +315,100 @@
                 <!-- Footer Same as other pages -->
                 <div class="footer-col">
                     <div class="logo">
-                        <a href="index.html" style="color: var(--white); font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
-                            <img src="assets/images/brand/logo.png" alt="Kangaroo Human Resources Logo" style="height: 60px; width: auto; border-radius: 50%; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
-                            <div>Kangaroo<span style="color: var(--accent-yellow);" data-i18n="nav_logo_hr"> Human Resources</span></div>
+                        <a href="index.html"
+                            style="color: var(--white); font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+                            <img src="assets/images/brand/logo.png" alt="Kangaroo Human Resources Logo"
+                                style="height: 60px; width: auto; border-radius: 50%; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+                            <div>Kangaroo<span style="color: var(--accent-yellow);" data-i18n="nav_logo_hr"> Human
+                                    Resources</span></div>
                         </a>
                     </div>
-                    <p>Government Licensed overseas manpower employment agency bridging the gap between Nepalese professionals and global corporations.</p>
-                                        <div class="social-links">
-                        <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.tiktok.com/@kangaroohr" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    <p data-i18n="footer_desc">Government Licensed overseas manpower employment agency bridging the gap
+                        between Nepalese professionals and global corporations.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@kangaroohr" target="_blank"><i
+                                class="fa-brands fa-tiktok"></i></a>
                     </div>
                 </div>
                 <!-- ... -->
                 <div class="footer-col">
                     <h3 data-i18n="footer_quick_links">Quick Links</h3>
                     <ul>
-                        <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_about">About Us</span></a></li>
-                        <li><a href="jobs.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_jobs">Current Openings</span></a></li>
-                        <li><a href="employers.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_employers">For Employers</span></a></li>
-                        <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_contact">Contact Us</span></a></li>
-                        <li><a href="admin/login.html"><i class="fa-solid fa-angle-right"></i> <span>Dashboard</span></a></li>
+                        <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_about">About Us</span></a></li>
+                        <li><a href="jobs.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_jobs">Current Openings</span></a></li>
+                        <li><a href="employers.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_employers">For Employers</span></a></li>
+                        <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_contact">Contact Us</span></a></li>
+                        <li><a href="admin/login.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_admin_dashboard">Dashboard</span></a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h3 data-i18n="footer_our_services">Our Services</h3>
                     <ul>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services">Overseas Recruitment</span></a></li>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services_sourcing">Sourcing & Training</span></a></li>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services_visa">Visa Assistance</span></a></li>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services_consulting">Employer Consulting</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services">Overseas Recruitment</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_sourcing">Sourcing & Training</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_visa">Visa Assistance</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_consulting">Employer Consulting</span></a></li>
                     </ul>
                 </div>
                 <div class="footer-col" id="footer-contact">
                     <h3 data-i18n="footer_contact_info">Contact Info</h3>
                     <ul style="color: #CBD5E1;">
                         <li style="display: flex; gap: 10px; margin-bottom: 15px;">
-                            <i class="fa-solid fa-location-dot" style="color: var(--accent-yellow); margin-top: 5px;"></i>
-                            <span>Battisputli, Kathmandu, Nepal</span>
+                            <i class="fa-solid fa-location-dot"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i>
+                            <span data-i18n="con_office_addr1">Bhimsengola Mandir, Chandra Giri Marga, Battisputali-09,
+                                Kathmandu</span>
                         </li>
                         <li style="display: flex; gap: 10px; margin-bottom: 15px;">
                             <i class="fa-solid fa-phone" style="color: var(--accent-yellow); margin-top: 5px;"></i>
-                            <span>014565882/4565885</span>
+                            <span><a href="tel:+97714565882"
+                                    style="color: inherit; text-decoration: none;">977-1-4565882</a> / <a
+                                    href="tel:+97714565885"
+                                    style="color: inherit; text-decoration: none;">4565885</a></span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: flex-start;">
                             <i class="fa-solid fa-envelope" style="color: var(--accent-yellow); margin-top: 5px;"></i>
-                            <span style="display: flex; flex-direction: column; gap: 5px;">
-                                <span>info@kangaroohrs.com</span>
-                                <span>khrkathmandu@gmail.com</span>
-                            </span>
+                            <span><a href="mailto:info@kangaroohrs.com"
+                                    style="color: inherit; text-decoration: none;">info@kangaroohrs.com</a></span>
                         </li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-i18n="copyright">&copy; 2026 Kangaroo Human Resources Pvt. Ltd. All Rights Reserved. Designed for Excellence.</p>
+                <p data-i18n="copyright">&copy; 2026 Kangaroo Human Resources Pvt. Ltd. All Rights Reserved. Designed
+                    for Excellence.</p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/97714565882" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+    <a href="https://wa.me/9779712037608" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp"
+        aria-label="Chat with us on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-        
-    
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
 </body>
+
 </html>
-
-
-
-

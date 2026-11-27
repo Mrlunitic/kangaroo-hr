@@ -1,46 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Job Openings | Kangaroo Human Resources Pvt. Ltd.</title>
-    <meta name="description" content="View the latest overseas job opportunities across the Middle East, Malaysia, and Europe. Apply online today.">
+    <meta name="description"
+        content="View the latest overseas job opportunities across the Middle East, Malaysia, and beyond. Apply online today.">
     <link rel="stylesheet" href="styles/global.css">
     <style>
-        .filters { margin-bottom: 30px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; background: var(--light-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); }
-        .filter-select { flex: 1; min-width: 200px; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; font-family: var(--font-body); }
-        .job-card { background: var(--white); border-radius: 8px; padding: 30px; box-shadow: var(--shadow); border-left: 4px solid var(--primary-blue); margin-bottom: 20px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; transition: var(--transition); }
-        .job-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-        .job-title { margin-bottom: 10px; font-size: 1.4rem; }
-        .job-meta { display: flex; gap: 20px; color: var(--text-light); font-size: 0.95rem; margin-bottom: 15px; flex-wrap: wrap; }
-        .job-meta span i { color: var(--accent-yellow); margin-right: 5px; }
-        .job-requirements { background: var(--light-bg); padding: 15px; border-radius: 4px; font-size: 0.9rem; }
-        @media (max-width: 768px) { .job-card { grid-template-columns: 1fr; } }
+        .filters {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-select {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+
+        .job-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-blue);
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .job-title {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .job-meta span i {
+            color: var(--accent-yellow);
+            margin-right: 5px;
+        }
+
+        .job-requirements {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .job-card {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
+
 <body>
     <!-- Top Bar -->
     <div class="top-bar">
         <div class="container top-bar-container">
             <div class="top-bar-contact">
-                <span><i class="fa-solid fa-phone"></i> 014565882/4565885</span>
-                <span><i class="fa-solid fa-envelope"></i> info@kangaroohrs.com / khrkathmandu@gmail.com</span>
-                <span><i class="fa-solid fa-location-dot"></i> Battisputli, Kathmandu</span>
+                <span><i class="fa-solid fa-phone"></i> <a href="tel:014565882"
+                        style="color: inherit; text-decoration: none;">014565882</a> / <a href="tel:014565885"
+                        style="color: inherit; text-decoration: none;">4565885</a></span>
+                <span><i class="fa-solid fa-envelope"></i> <a href="mailto:info@kangaroohrs.com"
+                        style="color: inherit; text-decoration: none;">info@kangaroohrs.com</a></span>
+                <span><i class="fa-solid fa-location-dot"></i> <span data-i18n="con_office_addr1">Bhimsengola Mandir,
+                        Chandra Giri Marga, Battisputali-09, Kathmandu</span></span>
             </div>
-                        <div class="top-bar-right">
+            <div class="top-bar-right">
                 <div class="social-links-small" style="display:flex; gap: 10px;">
-                    <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@kangaroohr" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"
+                        style="color: #CBD5E1;"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@kangaroohr" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-tiktok"></i></a>
                 </div>
-                                                                <div class="language-switcher" style="display:flex; align-items:center;">
-                    <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English" onclick="changeLanguage('en')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
-                    <img src="https://flagcdn.com/w40/np.png" alt="Nepali" title="Nepali" onclick="changeLanguage('np')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
-                    <img src="https://flagcdn.com/w40/ae.png" alt="Arabic" title="Arabic" onclick="changeLanguage('ar')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
-                    <img src="https://flagcdn.com/w40/my.png" alt="Malay" title="Malay" onclick="changeLanguage('ms')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
+                <div class="custom-lang-selector" id="topbar-lang-selector">
+                    <button type="button" class="lang-selector-btn" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Select language">
+                        <i class="fa-solid fa-globe"></i>
+                        <span class="selected-lang-label">English</span>
+                        <i class="fa-solid fa-chevron-down lang-chevron"></i>
+                    </button>
+                    <ul class="lang-dropdown" role="menu">
+                        <li role="none"><button type="button" role="menuitem" class="lang-item selected"
+                                data-lang="en">English</button></li>
+                        <li role="none"><button type="button" role="menuitem" class="lang-item"
+                                data-lang="ne">नेपाली</button></li>
+                        <li role="none"><button type="button" role="menuitem" class="lang-item"
+                                data-lang="ar">العربية</button></li>
+                        <li role="none"><button type="button" role="menuitem" class="lang-item" data-lang="ms">Bahasa
+                                Melayu</button></li>
+                    </ul>
                 </div>
-                            </div>
+            </div>
         </div>
     </div>
 
@@ -83,10 +168,11 @@
     <!-- Job Listings Component -->
     <section class="section">
         <div class="container">
-            
+
             <!-- Filters -->
             <div class="filters fade-up">
-                <div style="font-weight: 600; color: var(--dark-blue);"><i class="fa-solid fa-filter"></i> <span data-i18n="jobs_filter_title">Filters:</span></div>
+                <div style="font-weight: 600; color: var(--dark-blue);"><i class="fa-solid fa-filter"></i> <span
+                        data-i18n="jobs_filter_title">Filters:</span></div>
                 <select class="filter-select" id="filter-country">
                     <option value="" data-i18n="jobs_filter_country">All Countries</option>
                     <option value="UAE">UAE</option>
@@ -96,52 +182,70 @@
                     <option value="Oman">Oman</option>
                     <option value="Kuwait">Kuwait</option>
                     <option value="Japan">Japan</option>
-                    <option value="Poland">Poland</option>
                 </select>
                 <div class="search-filter-box" style="flex:1; position:relative; min-width:200px;">
-                    <input type="text" id="filter-search" class="filter-select" placeholder="Search job title..." style="width:100%;">
+                    <input type="text" id="filter-search" class="filter-select" placeholder="Search job title..."
+                        style="width:100%;" data-i18n-placeholder="jobs_search_placeholder">
                 </div>
-                <button class="btn btn-primary" id="search-btn" style="padding: 10px 20px;" data-i18n="jobs_filter_search">Search</button>
+                <button class="btn btn-primary" id="search-btn" style="padding: 10px 20px;"
+                    data-i18n="jobs_filter_search">Search</button>
             </div>
 
             <!-- Dynamic Jobs from Supabase -->
             <div id="jobs-loading" style="text-align:center; padding:60px 20px;">
-                <div style="display:inline-block; width:40px; height:40px; border:3px solid #E2E8F0; border-top-color:var(--primary-blue); border-radius:50%; animation:spin 0.8s linear infinite;"></div>
-                <p style="margin-top:16px; color:var(--text-light);">Loading job listings...</p>
+                <div
+                    style="display:inline-block; width:40px; height:40px; border:3px solid #E2E8F0; border-top-color:var(--primary-blue); border-radius:50%; animation:spin 0.8s linear infinite;">
+                </div>
+                <p style="margin-top:16px; color:var(--text-light);" data-i18n="jobs_loading">Loading job listings...
+                </p>
             </div>
             <div id="jobs-empty" style="display:none; text-align:center; padding:60px 20px;">
                 <i class="fa-solid fa-briefcase" style="font-size:4rem; color:#CBD5E1; margin-bottom:16px;"></i>
-                <h3 style="color:var(--text-light);">No active job listings at the moment</h3>
-                <p style="color:var(--text-light); margin-top:8px;">Please check back soon or contact us directly.</p>
+                <h3 style="color:var(--text-light);" data-i18n="jobs_no_active">No active job listings at the moment
+                </h3>
+                <p style="color:var(--text-light); margin-top:8px;" data-i18n="jobs_check_back">Please check back soon
+                    or contact us directly.</p>
             </div>
             <div id="jobs-list"></div>
-            <style>@keyframes spin { to { transform:rotate(360deg); } }</style>
+            <style>
+                @keyframes spin {
+                    to {
+                        transform: rotate(360deg);
+                    }
+                }
+            </style>
 
             <!-- Application Form -->
-            <div id="apply-form" class="fade-up" style="margin-top: 60px; background: var(--white); border-radius: 8px; padding: 40px; box-shadow: var(--shadow); border: 1px solid var(--border-color);">
+            <div id="apply-form" class="fade-up"
+                style="margin-top: 60px; background: var(--white); border-radius: 8px; padding: 40px; box-shadow: var(--shadow); border: 1px solid var(--border-color);">
                 <div class="section-title" style="margin-bottom: 30px;">
                     <h2 data-i18n="jobs_form_title">Submit Your Application</h2>
-                    <p data-i18n="jobs_form_subtitle" style="font-size: 1rem;">Fill out the form below and upload your CV. Our recruitment agents will contact you shortly.</p>
+                    <p data-i18n="jobs_form_subtitle" style="font-size: 1rem;">Fill out the form below and upload your
+                        CV. Our recruitment agents will contact you shortly.</p>
                 </div>
                 <form action="https://formsubmit.co/info@kangaroohrs.com" method="POST" enctype="multipart/form-data">
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
                         <div class="form-group">
                             <label for="name" data-i18n="jobs_form_name">Full Name *</label>
-                            <input type="text" id="name" name="name" class="form-control" required placeholder="John Doe" data-i18n-placeholder="jobs_form_name_ph">
+                            <input type="text" id="name" name="name" class="form-control" required
+                                placeholder="John Doe" data-i18n-placeholder="jobs_form_name_ph">
                         </div>
                         <div class="form-group">
                             <label for="phone" data-i18n="jobs_form_phone">Phone Number (with country code) *</label>
-                            <input type="tel" id="phone" name="phone" class="form-control" required placeholder="+977 98XXXXXXXX" data-i18n-placeholder="jobs_form_phone_ph">
+                            <input type="tel" id="phone" name="phone" class="form-control" required
+                                placeholder="+977 98XXXXXXXX" data-i18n-placeholder="jobs_form_phone_ph">
                         </div>
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
                         <div class="form-group">
                             <label for="email" data-i18n="jobs_form_email">Email Address</label>
-                            <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" data-i18n-placeholder="jobs_form_email_ph">
+                            <input type="email" id="email" name="email" class="form-control"
+                                placeholder="john@example.com" data-i18n-placeholder="jobs_form_email_ph">
                         </div>
                         <div class="form-group">
                             <label for="job_interest" data-i18n="jobs_form_position">Job Interest</label>
-                            <input type="text" id="job_interest" name="job_interest" class="form-control" placeholder="E.g. Civil Engineer" data-i18n-placeholder="jobs_form_position_ph">
+                            <input type="text" id="job_interest" name="job_interest" class="form-control"
+                                placeholder="E.g. Civil Engineer" data-i18n-placeholder="jobs_form_position_ph">
                         </div>
                     </div>
                     <div class="form-group" style="margin-top: 10px;">
@@ -150,12 +254,16 @@
                     </div>
                     <div class="form-group">
                         <label for="message" data-i18n="jobs_form_info">Cover Letter / Message</label>
-                        <textarea id="message" name="message" class="form-control" rows="4" placeholder="Highlight your key skills and experience..." data-i18n-placeholder="jobs_form_info_ph"></textarea>
+                        <textarea id="message" name="message" class="form-control" rows="4"
+                            placeholder="Highlight your key skills and experience..."
+                            data-i18n-placeholder="jobs_form_info_ph"></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 15px;" data-i18n="jobs_form_submit">Submit Application</button>
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 15px;"
+                        data-i18n="jobs_form_submit">Submit Application</button>
                 </form>
             </div>
-            
+
         </div>
     </section>
 
@@ -165,80 +273,101 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="logo">
-                        <a href="index.html" style="color: var(--white); font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
-                            <img src="assets/images/brand/logo.png" alt="Kangaroo Human Resources Logo" style="height: 60px; width: auto; border-radius: 50%; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
-                            <div>Kangaroo<span style="color: var(--accent-yellow);" data-i18n="nav_logo_hr"> Human Resources</span></div>
+                        <a href="index.html"
+                            style="color: var(--white); font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+                            <img src="assets/images/brand/logo.png" alt="Kangaroo Human Resources Logo"
+                                style="height: 60px; width: auto; border-radius: 50%; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+                            <div>Kangaroo<span style="color: var(--accent-yellow);" data-i18n="nav_logo_hr"> Human
+                                    Resources</span></div>
                         </a>
                     </div>
-                    <p>Government Licensed overseas manpower employment agency bridging the gap between Nepalese professionals and global corporations.</p>
-                                        <div class="social-links">
-                        <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.tiktok.com/@kangaroohr" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    <p data-i18n="footer_desc">Government Licensed overseas manpower employment agency bridging the gap
+                        between Nepalese professionals and global corporations.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@kangaroohr" target="_blank"><i
+                                class="fa-brands fa-tiktok"></i></a>
                     </div>
                 </div>
                 <!-- ... Same footer links ... -->
                 <div class="footer-col">
                     <h3 data-i18n="footer_quick_links">Quick Links</h3>
                     <ul>
-                        <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_about">About Us</span></a></li>
-                        <li><a href="jobs.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_jobs">Current Openings</span></a></li>
-                        <li><a href="employers.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_employers">For Employers</span></a></li>
-                        <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_contact">Contact Us</span></a></li>
+                        <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_about">About Us</span></a></li>
+                        <li><a href="jobs.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_jobs">Current Openings</span></a></li>
+                        <li><a href="employers.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_employers">For Employers</span></a></li>
+                        <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_contact">Contact Us</span></a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h3 data-i18n="footer_our_services">Our Services</h3>
                     <ul>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services">Overseas Recruitment</span></a></li>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services_sourcing">Sourcing & Training</span></a></li>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services_visa">Visa Assistance</span></a></li>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services_consulting">Employer Consulting</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services">Overseas Recruitment</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_sourcing">Sourcing & Training</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_visa">Visa Assistance</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_consulting">Employer Consulting</span></a></li>
                     </ul>
                 </div>
                 <div class="footer-col" id="footer-contact">
                     <h3 data-i18n="footer_contact_info">Contact Info</h3>
                     <ul style="color: #CBD5E1;">
                         <li style="display: flex; gap: 10px; margin-bottom: 15px;">
-                            <i class="fa-solid fa-location-dot" style="color: var(--accent-yellow); margin-top: 5px;"></i>
-                            <span>Battisputli, Kathmandu, Nepal</span>
+                            <i class="fa-solid fa-location-dot"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i>
+                            <span data-i18n="con_office_addr1">Bhimsengola Mandir, Chandra Giri Marga, Battisputali-09,
+                                Kathmandu</span>
                         </li>
                         <li style="display: flex; gap: 10px; margin-bottom: 15px;">
                             <i class="fa-solid fa-phone" style="color: var(--accent-yellow); margin-top: 5px;"></i>
-                            <span>014565882/4565885</span>
+                            <span><a href="tel:+97714565882"
+                                    style="color: inherit; text-decoration: none;">977-1-4565882</a> / <a
+                                    href="tel:+97714565885"
+                                    style="color: inherit; text-decoration: none;">4565885</a></span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: flex-start;">
                             <i class="fa-solid fa-envelope" style="color: var(--accent-yellow); margin-top: 5px;"></i>
-                            <span style="display: flex; flex-direction: column; gap: 5px;">
-                                <span>info@kangaroohrs.com</span>
-                                <span>khrkathmandu@gmail.com</span>
-                            </span>
+                            <span><a href="mailto:info@kangaroohrs.com"
+                                    style="color: inherit; text-decoration: none;">info@kangaroohrs.com</a></span>
                         </li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-i18n="copyright">&copy; 2026 Kangaroo Human Resources Pvt. Ltd. All Rights Reserved. Designed for Excellence.</p>
+                <p data-i18n="copyright">&copy; 2026 Kangaroo Human Resources Pvt. Ltd. All Rights Reserved. Designed
+                    for Excellence.</p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/97714565882" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+    <a href="https://wa.me/9779712037608" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp"
+        aria-label="Chat with us on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-        
-    
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
     <script src="js/jobs-loader.js"></script>
 </body>
+
 </html>
-
-
-
-

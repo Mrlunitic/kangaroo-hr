@@ -1,35 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Services | Kangaroo Human Resources Pvt. Ltd.</title>
-    <meta name="description" content="Explore Kangaroo Human Resources's comprehensive overseas manpower recruitment services, inclusive of sourcing, training, visa, and employer consultancy.">
+    <meta name="description"
+        content="Explore Kangaroo Human Resources's comprehensive overseas manpower recruitment services, inclusive of sourcing, training, visa, and employer consultancy.">
     <link rel="stylesheet" href="styles/global.css">
 </head>
+
 <body>
     <!-- Top Bar -->
     <div class="top-bar">
         <div class="container top-bar-container">
             <div class="top-bar-contact">
-                <span><i class="fa-solid fa-phone"></i> 014565882/4565885</span>
-                <span><i class="fa-solid fa-envelope"></i> info@kangaroohrs.com / khrkathmandu@gmail.com</span>
-                <span><i class="fa-solid fa-location-dot"></i> Battisputli, Kathmandu</span>
+                <span><i class="fa-solid fa-phone"></i> <a href="tel:0114565882"
+                        style="color: inherit; text-decoration: none;">014565882</a> / <a href="tel:014565885"
+                        style="color: inherit; text-decoration: none;">4565885</a></span>
+                <span><i class="fa-solid fa-envelope"></i> <a href="mailto:info@kangaroohrs.com"
+                        style="color: inherit; text-decoration: none;">info@kangaroohrs.com</a></span>
+                <span><i class="fa-solid fa-location-dot"></i> <span data-i18n="con_office_addr1">Bhimsengola Mandir,
+                        Chandra Giri Marga, Battisputali-09, Kathmandu</span></span>
             </div>
-                        <div class="top-bar-right">
+            <div class="top-bar-right">
                 <div class="social-links-small" style="display:flex; gap: 10px;">
-                    <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@kangaroohr" target="_blank" style="color: #CBD5E1;"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"
+                        style="color: #CBD5E1;"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@kangaroohr" target="_blank" style="color: #CBD5E1;"><i
+                            class="fa-brands fa-tiktok"></i></a>
                 </div>
-                                                                <div class="language-switcher" style="display:flex; align-items:center;">
-                    <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English" onclick="changeLanguage('en')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
-                    <img src="https://flagcdn.com/w40/np.png" alt="Nepali" title="Nepali" onclick="changeLanguage('np')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
-                    <img src="https://flagcdn.com/w40/ae.png" alt="Arabic" title="Arabic" onclick="changeLanguage('ar')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
-                    <img src="https://flagcdn.com/w40/my.png" alt="Malay" title="Malay" onclick="changeLanguage('ms')" style="width:25px; cursor:pointer; margin-left:10px; transition:transform 0.2s;" />
+                <div class="custom-lang-selector" id="topbar-lang-selector">
+                    <button type="button" class="lang-selector-btn" aria-haspopup="true" aria-expanded="false"
+                        aria-label="Select language">
+                        <i class="fa-solid fa-globe"></i>
+                        <span class="selected-lang-label">English</span>
+                        <i class="fa-solid fa-chevron-down lang-chevron"></i>
+                    </button>
+                    <ul class="lang-dropdown" role="menu">
+                        <li role="none"><button type="button" role="menuitem" class="lang-item selected"
+                                data-lang="en">English</button></li>
+                        <li role="none"><button type="button" role="menuitem" class="lang-item"
+                                data-lang="ne">नेपाली</button></li>
+                        <li role="none"><button type="button" role="menuitem" class="lang-item"
+                                data-lang="ar">العربية</button></li>
+                        <li role="none"><button type="button" role="menuitem" class="lang-item" data-lang="ms">Bahasa
+                                Melayu</button></li>
+                    </ul>
                 </div>
-                            </div>
+            </div>
         </div>
     </div>
 
@@ -74,112 +97,196 @@
         <div class="container">
             <div class="section-title fade-up">
                 <h2 data-i18n="services_overview_title">Recruitment Services</h2>
-                <p data-i18n="services_overview_desc">We provide a seamless and robust recruitment pipeline handling everything from talent sourcing to deployment, ensuring global employers get the best without the hassle.</p>
+                <p data-i18n="services_overview_desc">We provide a seamless and robust recruitment pipeline handling
+                    everything from talent sourcing to deployment, ensuring global employers get the best without the
+                    hassle.</p>
             </div>
 
             <!-- Service Details -->
             <div style="position: relative; max-width: 800px; margin: 0 auto;">
-                
+
                 <!-- Step 1 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">1</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        1</div>
                     <div>
-                        <h3 style="margin-bottom: 10px;">Pre-Labor Approval</h3>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">After receiving the authorized Demand Letter from the respective company, the documents are submitted for pre-labor approval. The Department of Foreign Employment (DOFE), Nepal, reviews and analyzes the documents before granting approval for further processing.</p>
+                        <h3 style="margin-bottom: 10px;" data-i18n="srv_step_1_t">Pre-Labor Approval</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_1_d">After receiving the authorized Demand Letter from the respective
+                            company, the documents are submitted for pre-labor approval. The Department of Foreign
+                            Employment (DOFE), Nepal, reviews and analyzes the documents before granting approval for
+                            further processing.</p>
                     </div>
                 </div>
 
                 <!-- Step 2 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">2</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        2</div>
                     <div>
-                        <h3 style="margin-bottom: 10px;">Advertisement</h3>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">Once approved by DOFE, the Demand Letter is published in national daily or weekly newspapers to attract candidates.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">Additionally, Kangaroo Human Resources Pvt. Ltd. utilizes various communication channels such as Internet platforms, SMS notifications, and Telephone outreach.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">Documents are collected either directly from candidates or through Public Relations Officers.</p>
+                        <h3 style="margin-bottom: 10px;" data-i18n="srv_step_2_t">Advertisement</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_2_d1">Once approved by DOFE, the Demand Letter is published in national
+                            daily or weekly newspapers to attract candidates.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_2_d2">Additionally, Kangaroo Human Resources Pvt. Ltd. utilizes various
+                            communication channels such as Internet platforms, SMS notifications, and Telephone
+                            outreach.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_2_d3">Documents are collected either directly from candidates or through
+                            Public Relations Officers.</p>
                     </div>
                 </div>
 
                 <!-- Step 3 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">3</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        3</div>
                     <div>
-                        <h3 style="margin-bottom: 10px;">Candidate Screening / Interview</h3>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">Candidates are sourced from an updated database containing detailed information about Skills, Educational background, Technical expertise, and Work experience. A shortlist is prepared based on employer requirements.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"><strong>Pre-Interview:</strong> Shortlisted candidates are evaluated on merit, ensuring equal opportunity.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"><strong>Final Interview:</strong> Conducted by the employer or their representative through Oral tests, Written tests, and Practical assessments.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; font-style: italic; text-align: justify;">If the employer is unavailable, interviews are arranged via telephone or online platforms such as Skype.</p>
+                        <h3 style="margin-bottom: 10px;" data-i18n="srv_step_3_t">Candidate Screening / Interview</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_3_d1">Candidates are sourced from an updated database containing
+                            detailed information about Skills, Educational background, Technical expertise, and Work
+                            experience. A shortlist is prepared based on employer requirements.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"><strong
+                                data-i18n="srv_step_3_pre_t">Pre-Interview:</strong> <span
+                                data-i18n="srv_step_3_pre_d">Shortlisted candidates are evaluated on merit, ensuring
+                                equal opportunity.</span></p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"><strong
+                                data-i18n="srv_step_3_final_t">Final Interview:</strong> <span
+                                data-i18n="srv_step_3_final_d">Conducted by the employer or their representative through
+                                Oral tests, Written tests, and Practical assessments.</span></p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; font-style: italic; text-align: justify;"
+                            data-i18n="srv_step_3_remote">If the employer is unavailable, interviews are arranged via
+                            telephone or online platforms such as Skype.</p>
                     </div>
                 </div>
 
                 <!-- Step 4 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">4</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        4</div>
                     <div>
-                        <h3 style="margin-bottom: 10px;">Communication</h3>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">All departments of Kangaroo Human Resources Pvt. Ltd. are fully computerized and networked to ensure efficient communication.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">The staff is dedicated to delivering prompt and high-quality manpower services to both clients and candidates.</p>
+                        <h3 style="margin-bottom: 10px;" data-i18n="srv_step_4_t">Communication</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_4_d1">All departments of Kangaroo Human Resources Pvt. Ltd. are fully
+                            computerized and networked to ensure efficient communication.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_4_d2">The staff is dedicated to delivering prompt and high-quality
+                            manpower services to both clients and candidates.</p>
                     </div>
                 </div>
 
                 <!-- Step 5 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">5</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        5</div>
                     <div>
-                        <h3 style="margin-bottom: 10px;">Medical Checkup</h3>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">Selected candidates undergo a full medical examination at government-authorized medical centers in Nepal.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">Only candidates who are physically fit and mentally fit are eligible to proceed with employment contracts and visa processing.</p>
+                        <h3 style="margin-bottom: 10px;" data-i18n="srv_step_5_t">Medical Checkup</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_5_d1">Selected candidates undergo a full medical examination at
+                            government-authorized medical centers in Nepal.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_5_d2">Only candidates who are physically fit and mentally fit are
+                            eligible to proceed with employment contracts and visa processing.</p>
                     </div>
                 </div>
 
                 <!-- Step 6 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">6</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        6</div>
                     <div>
-                        <h3 style="margin-bottom: 10px;">Visa Processing</h3>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">All required documents are submitted for visa processing, including Passport copies, Photographs, Medical reports, and Experience certificates.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">These documents are forwarded to the employer for further processing.</p>
+                        <h3 style="margin-bottom: 10px;" data-i18n="srv_step_6_t">Visa Processing</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_6_d1">All required documents are submitted for visa processing,
+                            including Passport copies, Photographs, Medical reports, and Experience certificates.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_6_d2">These documents are forwarded to the employer for further
+                            processing.</p>
                     </div>
                 </div>
 
                 <!-- Step 7 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">7</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        7</div>
                     <div>
-                        <h3 style="margin-bottom: 10px;">Orientation</h3>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">After receiving the job offer or employment visa, candidates must attend mandatory orientation programs conducted by government-registered institutes in Nepal.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">The orientation includes Laws and regulations of the destination country, Immigration policies, and Cultural and religious awareness.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">Additionally, candidates receive detailed information about The company, Job roles, and Workplace expectations.</p>
+                        <h3 style="margin-bottom: 10px;" data-i18n="srv_step_7_t">Orientation</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_7_d1">After receiving the job offer or employment visa, candidates must
+                            attend mandatory orientation programs conducted by government-registered institutes in
+                            Nepal.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_7_d2">The orientation includes Laws and regulations of the destination
+                            country, Immigration policies, and Cultural and religious awareness.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_7_d3">Additionally, candidates receive detailed information about The
+                            company, Job roles, and Workplace expectations.</p>
                     </div>
                 </div>
 
                 <!-- Step 8 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">8</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        8</div>
                     <div>
-                        <h3 style="margin-bottom: 10px;">Final Labor Approval</h3>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">All necessary documents are submitted to DOFE for final approval and immigration clearance. These include Original passport, Visa copy (or original if applicable), Medical report, Orientation certificate, and Insurance policy.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">DOFE reviews the documents and grants final approval.</p>
+                        <h3 style="margin-bottom: 10px;" data-i18n="srv_step_8_t">Final Labor Approval</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_8_d1">All necessary documents are submitted to DOFE for final approval
+                            and immigration clearance. These include Original passport, Visa copy (or original if
+                            applicable), Medical report, Orientation certificate, and Insurance policy.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_8_d2">DOFE reviews the documents and grants final approval.</p>
                     </div>
                 </div>
 
                 <!-- Step 9 -->
-                <div class="fade-up" style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
-                    <div style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">9</div>
+                <div class="fade-up"
+                    style="display: flex; gap: 20px; margin-bottom: 30px; background: var(--white); padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <div
+                        style="background: var(--primary-blue); color: var(--white); min-width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700;">
+                        9</div>
                     <div>
-                        <h3 style="margin-bottom: 10px;">Final Step: Travel Arrangement</h3>
-                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;">After receiving the visa-endorsed passport, travel arrangements are made. Flight tickets are booked through travel agencies or airlines, and flight details are shared with the employer.</p>
-                        <p style="color: var(--text-light); font-size: 0.95rem; font-weight: bold; text-align: justify;">Employers are requested to arrange Airport pickup and Accommodation.</p>
+                        <h3 style="margin-bottom: 10px;" data-i18n="srv_step_9_t">Final Step: Travel Arrangement</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem; text-align: justify;"
+                            data-i18n="srv_step_9_d1">After receiving the visa-endorsed passport, travel arrangements
+                            are made. Flight tickets are booked through travel agencies or airlines, and flight details
+                            are shared with the employer.</p>
+                        <p style="color: var(--text-light); font-size: 0.95rem; font-weight: bold; text-align: justify;"
+                            data-i18n="srv_step_9_d2">Employers are requested to arrange Airport pickup and
+                            Accommodation.</p>
                     </div>
                 </div>
 
             </div>
-            
+
             <!-- Call to action block -->
-            <div class="fade-up" style="margin-top: 80px; background-color: var(--light-bg); border-radius: 8px; padding: 50px; text-align: center; border: 1px solid var(--border-color);">
-                <h3 data-i18n="services_cta_title" style="font-size: 2rem; margin-bottom: 15px;">Looking to build your workforce?</h3>
-                <p data-i18n="services_cta_desc" style="margin-bottom: 30px; font-size: 1.1rem;">Get in touch with our team of experts today.</p>
-                <a href="employers.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 12px 30px;" data-i18n="services_cta_btn">Request Workforce <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></a>
+            <div class="fade-up"
+                style="margin-top: 80px; background-color: var(--light-bg); border-radius: 8px; padding: 50px; text-align: center; border: 1px solid var(--border-color);">
+                <h3 data-i18n="services_cta_title" style="font-size: 2rem; margin-bottom: 15px;">Looking to build your
+                    workforce?</h3>
+                <p data-i18n="services_cta_desc" style="margin-bottom: 30px; font-size: 1.1rem;">Get in touch with our
+                    team of experts today.</p>
+                <a href="employers.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 12px 30px;"
+                    data-i18n="services_cta_btn">Request Workforce <i class="fa-solid fa-arrow-right"
+                        style="margin-left: 8px;"></i></a>
             </div>
         </div>
     </section>
@@ -188,133 +295,292 @@
     <section class="section">
         <div class="container">
             <div class="section-title fade-up">
-                <h2>Detailed Service Categories</h2>
-                <p>We boast a vast, diverse pool of professionals capable of scaling across multiple global sectors. Our recruitment streams are segmented into these specialized fields:</p>
+                <h2 data-i18n="srv_cats_title">Detailed Service Categories</h2>
+                <p data-i18n="srv_cats_desc">We boast a vast, diverse pool of professionals capable of scaling across
+                    multiple global sectors. Our recruitment streams are segmented into these specialized fields:</p>
             </div>
-            
+
             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px;">
                 <!-- 1 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-user-tie" style="color: var(--accent-yellow); margin-right: 10px;"></i>High Profile</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-user-tie"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_1_t">High Profile</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Engineering Group</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Civil Engineers</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Meteorological Engineers</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Surveyors</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Doctors & Nurses</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_1_1">Engineering Group</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_1_2">Civil Engineers</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_1_3">Meteorological Engineers</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_1_4">Surveyors</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_1_5">Doctors & Nurses</span></li>
                     </ul>
                 </div>
                 <!-- 2 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-bolt" style="color: var(--accent-yellow); margin-right: 10px;"></i>Electricians & Technical</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-bolt"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_2_t">Electricians & Technical</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Electricians</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Wireless Technician</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Bar Bender</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Cable Technician</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Janitor</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>A/C Electrician</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_2_1">Electricians</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_2_2">Wireless Technician</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_2_3">Bar Bender</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_2_4">Cable Technician</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_2_5">Janitor</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_2_6">A/C Electrician</span></li>
                     </ul>
                 </div>
                 <!-- 3 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-building-user" style="color: var(--accent-yellow); margin-right: 10px;"></i>Office Personnel Group</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-building-user"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_3_t">Office Personnel Group</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Office Manager / Asst Manager</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Accountant, Cashier</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Secretary, Store Keeper, Purchasers</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Clerk, Typist</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Computer Operator</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Salesman, Operator</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Office Boy, Tea Boy</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Manager (Marketing, Sales, Admin)</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_3_1">Office Manager / Asst Manager</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_3_2">Accountant, Cashier</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_3_3">Secretary, Store Keeper, Purchasers</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_3_4">Clerk, Typist</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_3_5">Computer Operator</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_3_6">Salesman, Operator</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_3_7">Office Boy, Tea Boy</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_3_8">Manager (Marketing, Sales, Admin)</span></li>
                     </ul>
                 </div>
                 <!-- 4 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-trowel-bricks" style="color: var(--accent-yellow); margin-right: 10px;"></i>Construction & Contracting</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-trowel-bricks"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_4_t">Construction & Contracting</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Carpenters (Shuttering/Finishing)</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Mason Foreman, Mason Helpers</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Tile/Marble Fixers, Brick Layers</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Painters (Wall Spray)</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Plumber, Welder, Steel Fixer, Pipe Fitter</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Electrician Foreman, Tech Sup.</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Construction Labor & Cleaners</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_4_1">Carpenters (Shuttering/Finishing)</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_4_2">Mason Foreman, Mason Helpers</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_4_3">Tile/Marble Fixers, Brick Layers</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_4_4">Painters (Wall Spray)</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_4_5">Plumber, Welder, Steel Fixer, Pipe Fitter</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_4_6">Electrician Foreman, Tech Sup.</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_4_7">Construction Labor & Cleaners</span></li>
                     </ul>
                 </div>
                 <!-- 5 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-scissors" style="color: var(--accent-yellow); margin-right: 10px;"></i>Garments & Textile</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-scissors"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_5_t">Garments & Textile</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Pattern Maker</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Cutting Master</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Production Manager</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Supervisor</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Tailors</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Checker / Helpers</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_5_1">Pattern Maker</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_5_2">Cutting Master</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_5_3">Production Manager</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_5_4">Supervisor</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_5_5">Tailors</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_5_6">Checker / Helpers</span></li>
                     </ul>
                 </div>
                 <!-- 6 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-utensils" style="color: var(--accent-yellow); margin-right: 10px;"></i>Hotel & Catering Staff</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-utensils"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_6_t">Hotel & Catering Staff</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Manager, Assistant Manager</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Chefs & Cooks (Continental, Chinese, Indian)</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Waiters, Stewards, Fast Food Crew</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>F&B Controller, Sales & Marketing</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Accountant, Cashier</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Bakers, Helpers, Barman</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Janitors, Watchman, Security Officer</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Housekeeper, Dishwasher, Bell Boy</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_6_1">Manager, Assistant Manager</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_6_2">Chefs & Cooks (Continental, Chinese, Indian)</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_6_3">Waiters, Stewards, Fast Food Crew</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_6_4">F&B Controller, Sales & Marketing</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_6_5">Accountant, Cashier</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_6_6">Bakers, Helpers, Barman</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_6_7">Janitors, Watchman, Security Officer</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_6_8">Housekeeper, Dishwasher, Bell Boy</span></li>
                     </ul>
                 </div>
                 <!-- 7 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-truck-monster" style="color: var(--accent-yellow); margin-right: 10px;"></i>Vehicle / Heavy Equip.</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-truck-monster"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_7_t">Vehicle / Heavy Equip.</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Light & Heavy Vehicle Drivers</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Heavy Equipment Operators</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Trailer / Forklift / Crane Operators</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Grader / Dozer / Backhoe / Roller</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Auto / Diesel / Heavy Duty Mechanic</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Oilman / Lubricant Staff</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_7_1">Light & Heavy Vehicle Drivers</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_7_2">Heavy Equipment Operators</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_7_3">Trailer / Forklift / Crane Operators</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_7_4">Grader / Dozer / Backhoe / Roller</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_7_5">Auto / Diesel / Heavy Duty Mechanic</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_7_6">Oilman / Lubricant Staff</span></li>
                     </ul>
                 </div>
                 <!-- 8 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-cart-shopping" style="color: var(--accent-yellow); margin-right: 10px;"></i>Supermarkets</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-cart-shopping"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_8_t">Supermarkets</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Salesmen</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Cashiers</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Trolley Boys</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Shelf/Rack Organizers</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Cleaners</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Store Keepers</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_8_1">Salesmen</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_8_2">Cashiers</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_8_3">Trolley Boys</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_8_4">Shelf/Rack Organizers</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_8_5">Cleaners</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_8_6">Store Keepers</span></li>
                     </ul>
                 </div>
                 <!-- 9 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-stethoscope" style="color: var(--accent-yellow); margin-right: 10px;"></i>Hospitals</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-stethoscope"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_9_t">Hospitals</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Medical Doctors</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Consultants</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Nurses</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Lab Technicians</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Pharmacists</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>All General Hospital Staff</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_9_1">Medical Doctors</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_9_2">Consultants</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_9_3">Nurses</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_9_4">Lab Technicians</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_9_5">Pharmacists</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_9_6">All General Hospital Staff</span></li>
                     </ul>
                 </div>
                 <!-- 10 -->
-                <div class="fade-up" style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
-                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-wheat-awn" style="color: var(--accent-yellow); margin-right: 10px;"></i>Agriculture</h3>
+                <div class="fade-up"
+                    style="background: var(--light-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 8px; box-shadow: var(--shadow); border-top: 4px solid var(--primary-blue);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.25rem;"><i class="fa-solid fa-wheat-awn"
+                            style="color: var(--accent-yellow); margin-right: 10px;"></i><span
+                            data-i18n="srv_cat_10_t">Agriculture</span></h3>
                     <ul style="color: var(--text-light); line-height: 1.8;">
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Veterinary Doctor</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Food Engineer</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Livestock Feedlot. Operator</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Quality Assurance</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Farmers & Agricultural Laborers</li>
-                        <li><i class="fa-solid fa-angle-right" style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i>Milker</li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_10_1">Veterinary Doctor</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_10_2">Food Engineer</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_10_3">Livestock Feedlot. Operator</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_10_4">Quality Assurance</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_10_5">Farmers & Agricultural Laborers</span></li>
+                        <li><i class="fa-solid fa-angle-right"
+                                style="font-size: 0.8rem; color: var(--primary-blue); margin-right: 8px;"></i><span
+                                data-i18n="srv_cat_10_6">Milker</span></li>
                     </ul>
                 </div>
             </div>
@@ -327,77 +593,98 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="logo">
-                        <a href="index.html" style="color: var(--white); font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
-                            <img src="assets/images/brand/logo.png" alt="Kangaroo Human Resources Logo" style="height: 60px; width: auto; border-radius: 50%; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
-                            <div>Kangaroo<span style="color: var(--accent-yellow);" data-i18n="nav_logo_hr"> Human Resources</span></div>
+                        <a href="index.html"
+                            style="color: var(--white); font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+                            <img src="assets/images/brand/logo.png" alt="Kangaroo Human Resources Logo"
+                                style="height: 60px; width: auto; border-radius: 50%; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+                            <div>Kangaroo<span style="color: var(--accent-yellow);" data-i18n="nav_logo_hr"> Human
+                                    Resources</span></div>
                         </a>
                     </div>
-                    <p>Government Licensed overseas manpower employment agency bridging the gap between Nepalese professionals and global corporations.</p>
-                                        <div class="social-links">
-                        <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.tiktok.com/@kangaroohr" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    <p data-i18n="footer_desc">Government Licensed overseas manpower employment agency bridging the gap
+                        between Nepalese professionals and global corporations.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/kangaroo-human-resource-pvt-ltd/" target="_blank"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/share/17BUXg99MC/" target="_blank"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/kangaroohumanrec/" target="_blank"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@kangaroohr" target="_blank"><i
+                                class="fa-brands fa-tiktok"></i></a>
                     </div>
                 </div>
                 <!-- ... Same footer links ... -->
                 <div class="footer-col">
                     <h3 data-i18n="footer_quick_links">Quick Links</h3>
                     <ul>
-                        <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_about">About Us</span></a></li>
-                        <li><a href="jobs.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_jobs">Current Openings</span></a></li>
-                        <li><a href="employers.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_employers">For Employers</span></a></li>
-                        <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_contact">Contact Us</span></a></li>
+                        <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_about">About Us</span></a></li>
+                        <li><a href="jobs.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_jobs">Current Openings</span></a></li>
+                        <li><a href="employers.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_employers">For Employers</span></a></li>
+                        <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_contact">Contact Us</span></a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h3 data-i18n="footer_our_services">Our Services</h3>
                     <ul>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services">Overseas Recruitment</span></a></li>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services_sourcing">Sourcing & Training</span></a></li>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services_visa">Visa Assistance</span></a></li>
-                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="nav_services_consulting">Employer Consulting</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services">Overseas Recruitment</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_sourcing">Sourcing & Training</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_visa">Visa Assistance</span></a></li>
+                        <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> <span
+                                    data-i18n="nav_services_consulting">Employer Consulting</span></a></li>
                     </ul>
                 </div>
                 <div class="footer-col" id="footer-contact">
                     <h3 data-i18n="footer_contact_info">Contact Info</h3>
                     <ul style="color: #CBD5E1;">
                         <li style="display: flex; gap: 10px; margin-bottom: 15px;">
-                            <i class="fa-solid fa-location-dot" style="color: var(--accent-yellow); margin-top: 5px;"></i>
-                            <span>Battisputli, Kathmandu, Nepal</span>
+                            <i class="fa-solid fa-location-dot"
+                                style="color: var(--accent-yellow); margin-top: 5px;"></i>
+                            <span data-i18n="con_office_addr1">Bhimsengola Mandir, Chandra Giri Marga, Battisputali-09,
+                                Kathmandu</span>
                         </li>
                         <li style="display: flex; gap: 10px; margin-bottom: 15px;">
                             <i class="fa-solid fa-phone" style="color: var(--accent-yellow); margin-top: 5px;"></i>
-                            <span>014565882/4565885</span>
+                            <span><a href="tel:+97714565882"
+                                    style="color: inherit; text-decoration: none;">977-1-4565882</a> / <a
+                                    href="tel:+97714565885"
+                                    style="color: inherit; text-decoration: none;">4565885</a></span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: flex-start;">
                             <i class="fa-solid fa-envelope" style="color: var(--accent-yellow); margin-top: 5px;"></i>
-                            <span style="display: flex; flex-direction: column; gap: 5px;">
-                                <span>info@kangaroohrs.com</span>
-                                <span>khrkathmandu@gmail.com</span>
-                            </span>
+                            <span><a href="mailto:info@kangaroohrs.com"
+                                    style="color: inherit; text-decoration: none;">info@kangaroohrs.com</a></span>
                         </li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-i18n="copyright">&copy; 2026 Kangaroo Human Resources Pvt. Ltd. All Rights Reserved. Designed for Excellence.</p>
+                <p data-i18n="copyright">&copy; 2026 Kangaroo Human Resources Pvt. Ltd. All Rights Reserved. Designed
+                    for Excellence.</p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/97714565882" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+    <a href="https://wa.me/9779712037608" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp"
+        aria-label="Chat with us on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-        
-    
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
 </body>
+
 </html>
-
-
-
-

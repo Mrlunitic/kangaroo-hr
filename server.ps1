@@ -1,85 +1,73 @@
 # Kangaroo HR - Local Development Server
-# Run this script to serve files over HTTP instead of file://
+# Serves the project on http://localhost:8080
 
-$root = if ($PSScriptRoot) { $PSScriptRoot } else { "." }
 $port = 8080
+$root = $PSScriptRoot
 
-try {
-    $listener = New-Object System.Net.HttpListener
-    $listener.Prefixes.Add("http://localhost:$port/")
-    $listener.Start()
-} catch {
-    Write-Host "  Server running at (already active):" -ForegroundColor Green
-    Write-Host "  http://localhost:$port" -ForegroundColor White
-    exit 0
-}
+$listener = [System.Net.HttpListener]::new()
+$listener.Prefixes.Add("http://localhost:$port/")
+$listener.Start()
 
-Write-Host ""
-Write-Host "=========================================" -ForegroundColor Cyan
-Write-Host "  Kangaroo HR Local Server" -ForegroundColor Yellow
-Write-Host "=========================================" -ForegroundColor Cyan
-Write-Host ""
-Write-Host "  Server running at:" -ForegroundColor Green
-Write-Host "  http://localhost:$port" -ForegroundColor White
-Write-Host ""
-Write-Host "  Admin Panel:" -ForegroundColor Green
-Write-Host "  http://localhost:$port/admin/login.html" -ForegroundColor White
-Write-Host ""
-Write-Host "  Public Jobs Page:" -ForegroundColor Green
-Write-Host "  http://localhost:$port/jobs.html" -ForegroundColor White
-Write-Host ""
-Write-Host "  Press Ctrl+C to stop the server" -ForegroundColor Gray
-Write-Host "=========================================" -ForegroundColor Cyan
-Write-Host ""
+Write-Host "Server running at http://localhost:$port/" -ForegroundColor Green
+Write-Host "Serving files from: $root" -ForegroundColor Cyan
+Write-Host "Press Ctrl+C to stop." -ForegroundColor Yellow
 
 $mimeTypes = @{
-    '.html' = 'text/html; charset=utf-8'
-    '.css'  = 'text/css'
-    '.js'   = 'application/javascript'
-    '.png'  = 'image/png'
-    '.jpg'  = 'image/jpeg'
-    '.jpeg' = 'image/jpeg'
-    '.webp' = 'image/webp'
-    '.gif'  = 'image/gif'
-    '.svg'  = 'image/svg+xml'
-    '.ico'  = 'image/x-icon'
-    '.sql'  = 'text/plain'
-    '.json' = 'application/json'
+    ".html" = "text/html; charset=utf-8"
+    ".css"  = "text/css; charset=utf-8"
+    ".js"   = "application/javascript; charset=utf-8"
+    ".json" = "application/json; charset=utf-8"
+    ".png"  = "image/png"
+    ".jpg"  = "image/jpeg"
+    ".jpeg" = "image/jpeg"
+    ".gif"  = "image/gif"
+    ".svg"  = "image/svg+xml"
+    ".ico"  = "image/x-icon"
+    ".webp" = "image/webp"
+    ".woff" = "font/woff"
+    ".woff2"= "font/woff2"
+    ".ttf"  = "font/ttf"
+    ".mp4"  = "video/mp4"
+    ".webm" = "video/webm"
+    ".pdf"  = "application/pdf"
+    ".txt"  = "text/plain; charset=utf-8"
 }
 
-while ($listener.IsListening) {
-    try {
+try {
+    while ($listener.IsListening) {
         $context = $listener.GetContext()
-        $localPath = $context.Request.Url.LocalPath
+        $request = $context.Request
+        $response = $context.Response
 
-        # Default to index.html for root
-        if ($localPath -eq '/') { $localPath = '/index.html' }
+        $urlPath = $request.Url.AbsolutePath.TrimStart('/')
+        if ($urlPath -eq "" -or $urlPath -eq "/") { $urlPath = "index.html" }
 
-        $filePath = Join-Path $root $localPath.TrimStart('/')
+        $filePath = Join-Path $root $urlPath
+
+        # Serve directory index
+        if ((Test-Path $filePath -PathType Container)) {
+            $filePath = Join-Path $filePath "index.html"
+        }
 
         if (Test-Path $filePath -PathType Leaf) {
             $ext = [System.IO.Path]::GetExtension($filePath).ToLower()
-            $contentType = if ($mimeTypes.ContainsKey($ext)) { $mimeTypes[$ext] } else { 'application/octet-stream' }
-
+            $mime = if ($mimeTypes.ContainsKey($ext)) { $mimeTypes[$ext] } else { "application/octet-stream" }
             $bytes = [System.IO.File]::ReadAllBytes($filePath)
-            $context.Response.ContentType = $contentType
-            $context.Response.ContentLength64 = $bytes.Length
-            $context.Response.StatusCode = 200
-            $context.Response.OutputStream.Write($bytes, 0, $bytes.Length)
-
-            Write-Host "  200 GET $localPath" -ForegroundColor Green
+            $response.ContentType = $mime
+            $response.ContentLength64 = $bytes.Length
+            $response.StatusCode = 200
+            $response.OutputStream.Write($bytes, 0, $bytes.Length)
         } else {
-            $body = [System.Text.Encoding]::UTF8.GetBytes("<h2>404 - Not Found: $localPath</h2>")
-            $context.Response.StatusCode = 404
-            $context.Response.ContentType = 'text/html'
-            $context.Response.ContentLength64 = $body.Length
-            $context.Response.OutputStream.Write($body, 0, $body.Length)
-
-            Write-Host "  404 GET $localPath" -ForegroundColor Red
+            $body = [System.Text.Encoding]::UTF8.GetBytes("404 - File Not Found: $urlPath")
+            $response.ContentType = "text/plain; charset=utf-8"
+            $response.ContentLength64 = $body.Length
+            $response.StatusCode = 404
+            $response.OutputStream.Write($body, 0, $body.Length)
         }
 
-        $context.Response.Close()
-    } catch {
-        # Ignore connection errors
+        $response.OutputStream.Close()
     }
+} finally {
+    $listener.Stop()
+    Write-Host "Server stopped." -ForegroundColor Red
 }

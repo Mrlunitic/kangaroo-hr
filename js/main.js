@@ -111,6 +111,84 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+        const toggleBackToTop = () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        };
+
+        window.addEventListener('scroll', toggleBackToTop, { passive: true });
+        toggleBackToTop();
+
+        backToTopBtn.addEventListener('click', () => {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReduced ? 'auto' : 'smooth'
+            });
+        });
+    }
+
+    // Language Dropdown Mobile/Click Interaction
+    const langSelectors = document.querySelectorAll('.custom-lang-selector');
+    langSelectors.forEach(selector => {
+        const btn = selector.querySelector('.lang-selector-btn');
+        if (btn) {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const wasActive = selector.classList.contains('active');
+                // Close all selectors
+                langSelectors.forEach(s => {
+                    s.classList.remove('active');
+                    const b = s.querySelector('.lang-selector-btn');
+                    if (b) b.setAttribute('aria-expanded', 'false');
+                });
+                if (!wasActive) {
+                    selector.classList.add('active');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        }
+
+        // Language items click
+        const items = selector.querySelectorAll('.lang-item');
+        items.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const lang = item.getAttribute('data-lang');
+                if (typeof changeLanguage === 'function') {
+                    changeLanguage(lang);
+                }
+                selector.classList.remove('active');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    });
+
+    // Close language dropdowns on click outside or escape
+    document.addEventListener('click', () => {
+        langSelectors.forEach(s => {
+            s.classList.remove('active');
+            const b = s.querySelector('.lang-selector-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            langSelectors.forEach(s => {
+                s.classList.remove('active');
+                const b = s.querySelector('.lang-selector-btn');
+                if (b) b.setAttribute('aria-expanded', 'false');
+            });
+        }
+    });
+
     // Highlight Active Link
     const currentPath = window.location.pathname.split('/').pop();
     const navLinks = document.querySelectorAll('nav a');

@@ -38,6 +38,10 @@ async function loadPublicJobs({ country = '', search = '' } = {}) {
                 el.style.animationDelay = `${i * 0.05}s`;
                 el.classList.add('visible');
             });
+            if (typeof applyLanguage === 'function') {
+                const currentLang = localStorage.getItem('preferred_language') || 'en';
+                applyLanguage(currentLang);
+            }
         }
 
         // Update job counter
@@ -83,7 +87,7 @@ function renderPublicJobCard(job) {
                 ${descriptionText ? `<div class="job-requirements" style="margin-bottom:16px;">${descriptionText}${(job.description || '').replace(/<[^>]*>/g, '').length > 180 ? '…' : ''}</div>` : ''}
                 <div style="display:flex; justify-content:flex-end;">
                     <a href="#apply-form" class="btn btn-secondary" onclick="prefillJobTitle('${job.title.replace(/'/g, "\\'")}')">
-                        <i class="fa-solid fa-paper-plane"></i> Apply Now
+                        <i class="fa-solid fa-paper-plane"></i> <span data-i18n="jobs_apply_now">Apply Now</span>
                     </a>
                 </div>
             </div>
