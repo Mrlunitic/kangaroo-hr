@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | Kangaroo HR Admin</title>
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body class="auth-checking">
 
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -37,11 +41,11 @@
             </a>
 
             <div class="nav-label" style="margin-top:16px;">Website</div>
-            <a href="../jobs.html" class="nav-item" target="_blank">
+            <a href="../jobs.html" class="nav-item" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 <span>Public Jobs Page</span>
             </a>
-            <a href="../index.html" class="nav-item" target="_blank">
+            <a href="../index.html" class="nav-item" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-globe"></i>
                 <span>View Website</span>
             </a>
@@ -142,6 +146,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/security-utils.js"></script>
     <script src="js/admin.js"></script>
     <script>
         (async () => {
@@ -159,7 +164,7 @@
                 const total = jobs.length;
                 const active = jobs.filter(j => j.status === 'active').length;
                 const inactive = jobs.filter(j => j.status === 'inactive').length;
-                const vacancies = jobs.reduce((sum, j) => sum + (parseInt(j.vacancies) || 0), 0);
+                const vacancies = jobs.reduce((sum, j) => sum + (parseInt(j.vacancies, 10) || 0), 0);
 
                 document.getElementById('stat-total').textContent = total;
                 document.getElementById('stat-active').textContent = active;
@@ -187,6 +192,8 @@
                 return;
             }
 
+            const { escapeHtml, sanitizeJobImageUrl, isValidUuid } = window.KHRSecurity;
+
             container.innerHTML = `
                 <div class="table-wrapper">
                     <table>
@@ -202,38 +209,52 @@
                             </tr>
                         </thead>
                         <tbody>
-                            ${jobs.map(job => `
+                            ${jobs.map(job => {
+                                const safeTitle = escapeHtml(job.title || '');
+                                const safeLocation = escapeHtml(job.location || '—');
+                                const safeVacancies = parseInt(job.vacancies, 10) || 0;
+                                const safeStatus = job.status === 'active' ? 'active' : 'inactive';
+                                const safeImageUrl = sanitizeJobImageUrl(job.image_url);
+                                const safeEditHref = isValidUuid(job.id)
+                                    ? `add-job.html?id=${encodeURIComponent(job.id)}`
+                                    : '#';
+
+                                return `
                                 <tr>
                                     <td>
-                                        ${job.image_url 
-                                            ? `<img class="job-img" src="${job.image_url}" alt="${job.title}">`
+                                        ${safeImageUrl
+                                            ? `<img class="job-img" src="${escapeHtml(safeImageUrl)}" alt="${safeTitle}">`
                                             : `<div class="job-img-placeholder"><i class="fa-solid fa-image"></i></div>`}
                                     </td>
                                     <td>
                                         <div class="job-title-cell">
-                                            <div class="title">${job.title}</div>
+                                            <div class="title">${safeTitle}</div>
                                         </div>
                                     </td>
-                                    <td><i class="fa-solid fa-location-dot" style="color:var(--text-muted);margin-right:5px;"></i>${job.location || '—'}</td>
-                                    <td><strong>${job.vacancies || 0}</strong></td>
+                                    <td><i class="fa-solid fa-location-dot" style="color:var(--text-muted);margin-right:5px;"></i>${safeLocation}</td>
+                                    <td><strong>${safeVacancies}</strong></td>
                                     <td>
-                                        <span class="badge ${job.status === 'active' ? 'badge-active' : 'badge-inactive'}">
-                                            <span class="badge-dot"></span>${job.status}
+                                        <span class="badge ${safeStatus === 'active' ? 'badge-active' : 'badge-inactive'}">
+                                            <span class="badge-dot"></span>${safeStatus}
                                         </span>
                                     </td>
-                                    <td>${formatDate(job.created_at)}</td>
+                                    <td>${escapeHtml(formatDate(job.created_at))}</td>
                                     <td>
                                         <div class="action-group">
-                                            <a href="add-job.html?id=${job.id}" class="btn btn-secondary btn-sm">
+                                            <a href="${safeEditHref}" class="btn btn-secondary btn-sm">
                                                 <i class="fa-solid fa-pen"></i>
                                             </a>
                                         </div>
                                     </td>
-                                </tr>
-                            `).join('')}
+                                </tr>`;
+                            }).join('')}
                         </tbody>
                     </table>
                 </div>`;
+
+            container.querySelectorAll('img.job-img').forEach(img => {
+                img.addEventListener('error', () => { img.style.display = 'none'; });
+            });
         }
     </script>
 </body>

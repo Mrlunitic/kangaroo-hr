@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Admins | Kangaroo HR Admin</title>
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body class="auth-checking">
 
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -32,10 +36,10 @@
                 <i class="fa-solid fa-plus-circle"></i><span>Add New Job</span>
             </a>
             <div class="nav-label" style="margin-top:16px;">Website</div>
-            <a href="../jobs.html" class="nav-item" target="_blank">
+            <a href="../jobs.html" class="nav-item" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Public Jobs Page</span>
             </a>
-            <a href="../index.html" class="nav-item" target="_blank">
+            <a href="../index.html" class="nav-item" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-globe"></i><span>View Website</span>
             </a>
         </nav>
@@ -120,7 +124,7 @@
                     </ul>
 
                     <div style="text-align: center; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border-color);">
-                        <a href="https://app.supabase.com/" target="_blank" class="btn btn-primary" style="padding: 12px 24px; font-size: 1rem; border-radius: 8px;">
+                        <a href="https://app.supabase.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 12px 24px; font-size: 1rem; border-radius: 8px;">
                             <i class="fa-solid fa-up-right-from-square"></i> Open Supabase Dashboard
                         </a>
                         <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 12px;">(Opens in a new tab)</p>
@@ -131,6 +135,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/security-utils.js"></script>
     <script src="js/admin.js"></script>
     <script>
         (async () => {

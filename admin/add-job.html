@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">Add Job | Kangaroo HR Admin</title>
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <!-- Quill Rich Text Editor -->
@@ -40,7 +44,7 @@
     </style>
 </head>
 
-<body>
+<body class="auth-checking">
 
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -64,10 +68,10 @@
                 <i class="fa-solid fa-plus-circle"></i><span>Add New Job</span>
             </a>
             <div class="nav-label" style="margin-top:16px;">Website</div>
-            <a href="../jobs.html" class="nav-item" target="_blank">
+            <a href="../jobs.html" class="nav-item" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Public Jobs Page</span>
             </a>
-            <a href="../index.html" class="nav-item" target="_blank">
+            <a href="../index.html" class="nav-item" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-globe"></i><span>View Website</span>
             </a>
         </nav>
@@ -231,6 +235,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+    <script src="../js/security-utils.js"></script>
     <script src="js/admin.js"></script>
     <script>
         let editJobId = null;
@@ -256,8 +261,14 @@
             if (!session) return;
             await loadUserDisplay();
 
-            editJobId = getURLParam('id');
-            if (editJobId) {
+            const rawId = getURLParam('id');
+            if (rawId) {
+                if (!window.KHRSecurity.isValidUuid(rawId)) {
+                    showToast('Invalid job identifier.', 'error');
+                    setTimeout(() => { window.location.replace('manage-jobs.html'); }, 1200);
+                    return;
+                }
+                editJobId = rawId.trim();
                 // Edit mode
                 document.getElementById('page-title').textContent = 'Edit Job | Kangaroo HR Admin';
                 document.getElementById('topbar-title').textContent = 'Edit Job Listing';
@@ -274,7 +285,7 @@
                 const job = await fetchJob(id);
                 document.getElementById('title').value = job.title || '';
                 document.getElementById('vacancies').value = job.vacancies || '';
-                document.getElementById('status').value = job.status || 'active';
+                document.getElementById('status').value = job.status === 'inactive' ? 'inactive' : 'active';
                 document.getElementById('city').value = (job.location || '').split(',')[0].trim();
 
                 // Try to match country
@@ -288,15 +299,17 @@
                     }
                 }
 
-                // Set description in Quill
+                // Sanitize rich text before loading into Quill
                 if (job.description) {
-                    quill.root.innerHTML = job.description;
+                    const safeDesc = window.KHRSecurity.sanitizeRichTextHtml(job.description);
+                    quill.clipboard.dangerouslyPasteHTML(safeDesc);
                 }
 
-                // Show current image
-                if (job.image_url) {
-                    existingImageUrl = job.image_url;
-                    document.getElementById('current-img').src = job.image_url;
+                // Show current image only if URL matches safe storage pattern
+                const safeImgUrl = window.KHRSecurity.sanitizeJobImageUrl(job.image_url);
+                if (safeImgUrl) {
+                    existingImageUrl = safeImgUrl;
+                    document.getElementById('current-img').src = safeImgUrl;
                     document.getElementById('current-image-section').style.display = 'block';
                 }
                 hideLoading();
@@ -306,13 +319,15 @@
             }
         }
 
-        // Image file handling
-        document.getElementById('image-file').addEventListener('change', function () {
+        // Image file handling with MIME, extension, size, and magic-byte validation
+        document.getElementById('image-file').addEventListener('change', async function () {
             const file = this.files[0];
             if (!file) return;
-            if (file.size > 5 * 1024 * 1024) {
-                showToast('Image must be under 5MB', 'error');
-                this.value = '';
+            try {
+                await validateJobImageFile(file);
+            } catch (err) {
+                showToast(err.message, 'error');
+                clearImage();
                 return;
             }
             const reader = new FileReader();
@@ -342,18 +357,27 @@
         document.getElementById('job-form').addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const description = quill.root.innerHTML;
             if (quill.getText().trim().length < 10) {
                 showToast('Please provide a job description (at least 10 characters)', 'warning');
                 return;
             }
 
+            const description = window.KHRSecurity.sanitizeRichTextHtml(quill.root.innerHTML);
             const title = document.getElementById('title').value.trim();
-            const vacancies = parseInt(document.getElementById('vacancies').value);
-            const status = document.getElementById('status').value;
+            const vacancies = parseInt(document.getElementById('vacancies').value, 10);
+            const status = document.getElementById('status').value === 'inactive' ? 'inactive' : 'active';
             const city = document.getElementById('city').value.trim();
             const country = document.getElementById('country').value;
             const location = city ? `${city}, ${country}` : country;
+
+            if (!title || title.length > 150) {
+                showToast('Please enter a valid job title (max 150 characters)', 'warning');
+                return;
+            }
+            if (!Number.isInteger(vacancies) || vacancies < 1) {
+                showToast('Please enter a valid number of vacancies', 'warning');
+                return;
+            }
 
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;

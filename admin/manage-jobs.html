@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Jobs | Kangaroo HR Admin</title>
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body class="auth-checking">
 
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -32,10 +36,10 @@
                 <i class="fa-solid fa-plus-circle"></i><span>Add New Job</span>
             </a>
             <div class="nav-label" style="margin-top:16px;">Website</div>
-            <a href="../jobs.html" class="nav-item" target="_blank">
+            <a href="../jobs.html" class="nav-item" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Public Jobs Page</span>
             </a>
-            <a href="../index.html" class="nav-item" target="_blank">
+            <a href="../index.html" class="nav-item" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-globe"></i><span>View Website</span>
             </a>
         </nav>
@@ -104,6 +108,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/security-utils.js"></script>
     <script src="js/admin.js"></script>
     <script>
         let allJobs = [];
@@ -120,12 +125,13 @@
                 allJobs = await fetchAllJobs();
                 renderJobs(allJobs);
             } catch (err) {
+                const { escapeHtml } = window.KHRSecurity;
                 showToast('Failed to load jobs: ' + err.message, 'error');
                 document.getElementById('jobs-container').innerHTML = `
                     <div class="empty-state">
                         <i class="fa-solid fa-triangle-exclamation"></i>
                         <h3>Error Loading Jobs</h3>
-                        <p>${err.message}</p>
+                        <p>${escapeHtml(err.message || 'Unable to load job listings.')}</p>
                     </div>`;
             }
         }
@@ -164,48 +170,86 @@
                         </tbody>
                     </table>
                 </div>`;
+
+            container.querySelectorAll('img.job-img').forEach(img => {
+                img.addEventListener('error', () => { img.style.display = 'none'; });
+            });
         }
 
         function renderJobRow(job) {
+            const { escapeHtml, sanitizeJobImageUrl, htmlToPlainText, isValidUuid } = window.KHRSecurity;
+            const safeId = isValidUuid(job.id) ? job.id : '';
+            const safeTitle = escapeHtml(job.title || '');
+            const safeLocation = escapeHtml(job.location || '—');
+            const safeVacancies = parseInt(job.vacancies, 10) || 0;
+            const safeStatus = job.status === 'active' ? 'active' : 'inactive';
+            const safeImageUrl = sanitizeJobImageUrl(job.image_url);
+
+            const plainDesc = htmlToPlainText(job.description || '');
+            const excerpt = plainDesc.substring(0, 60) + (plainDesc.length > 60 ? '…' : '');
+            const safeEditHref = safeId ? `add-job.html?id=${encodeURIComponent(safeId)}` : '#';
+
             return `
-                <tr id="row-${job.id}">
+                <tr id="row-${escapeHtml(safeId)}">
                     <td>
-                        ${job.image_url
-                            ? `<img class="job-img" src="${job.image_url}" alt="${job.title}" onerror="this.style.display='none'">`
+                        ${safeImageUrl
+                            ? `<img class="job-img" src="${escapeHtml(safeImageUrl)}" alt="${safeTitle}">`
                             : `<div class="job-img-placeholder"><i class="fa-solid fa-image"></i></div>`}
                     </td>
                     <td>
                         <div class="job-title-cell">
-                            <div class="title">${job.title}</div>
-                            <div class="location" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${(job.description || '').replace(/<[^>]*>/g, '').substring(0, 60)}${(job.description || '').length > 60 ? '…' : ''}</div>
+                            <div class="title">${safeTitle}</div>
+                            <div class="location" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${escapeHtml(excerpt)}</div>
                         </div>
                     </td>
-                    <td><i class="fa-solid fa-location-dot" style="color:var(--text-muted);margin-right:5px;"></i>${job.location || '—'}</td>
-                    <td><strong style="font-size:1.1rem;">${job.vacancies || 0}</strong></td>
+                    <td><i class="fa-solid fa-location-dot" style="color:var(--text-muted);margin-right:5px;"></i>${safeLocation}</td>
+                    <td><strong style="font-size:1.1rem;">${safeVacancies}</strong></td>
                     <td>
                         <div style="display:flex;align-items:center;gap:10px;">
                             <label class="toggle-switch" title="Toggle status">
-                                <input type="checkbox" ${job.status === 'active' ? 'checked' : ''} onchange="handleToggle('${job.id}', '${job.status}', this)">
+                                <input type="checkbox" class="js-toggle-status" data-job-id="${escapeHtml(safeId)}" ${safeStatus === 'active' ? 'checked' : ''}>
                                 <span class="toggle-slider"></span>
                             </label>
-                            <span class="badge ${job.status === 'active' ? 'badge-active' : 'badge-inactive'}" id="badge-${job.id}">
-                                <span class="badge-dot"></span>${job.status}
+                            <span class="badge ${safeStatus === 'active' ? 'badge-active' : 'badge-inactive'}" id="badge-${escapeHtml(safeId)}">
+                                <span class="badge-dot"></span>${safeStatus}
                             </span>
                         </div>
                     </td>
-                    <td style="color:var(--text-muted);font-size:0.82rem;">${formatDate(job.created_at)}</td>
+                    <td style="color:var(--text-muted);font-size:0.82rem;">${escapeHtml(formatDate(job.created_at))}</td>
                     <td>
                         <div class="action-group" style="justify-content:center;">
-                            <a href="add-job.html?id=${job.id}" class="btn btn-secondary btn-sm" title="Edit job">
+                            <a href="${safeEditHref}" class="btn btn-secondary btn-sm" title="Edit job">
                                 <i class="fa-solid fa-pen-to-square"></i> Edit
                             </a>
-                            <button class="btn btn-danger btn-sm" onclick="handleDelete('${job.id}', '${job.title.replace(/'/g, "\\'")}')" title="Delete job">
+                            <button type="button" class="btn btn-danger btn-sm js-delete-job" data-job-id="${escapeHtml(safeId)}" title="Delete job">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>
                     </td>
                 </tr>`;
         }
+
+        // Delegated event listeners (no inline JS handlers with DB data)
+        const jobsContainerEl = document.getElementById('jobs-container');
+        jobsContainerEl.addEventListener('change', (e) => {
+            const toggle = e.target.closest('.js-toggle-status');
+            if (!toggle) return;
+            const jobId = toggle.dataset.jobId;
+            const job = allJobs.find(j => j.id === jobId);
+            if (job) {
+                handleToggle(job.id, job.status, toggle);
+            }
+        });
+
+        jobsContainerEl.addEventListener('click', (e) => {
+            const deleteBtn = e.target.closest('.js-delete-job');
+            if (!deleteBtn) return;
+            const jobId = deleteBtn.dataset.jobId;
+            const job = allJobs.find(j => j.id === jobId);
+            if (job) {
+                handleDelete(job.id, job.title || '');
+            }
+        });
 
         // Search & Filter
         let searchTimeout;
@@ -220,7 +264,7 @@
             const search = document.getElementById('search-input').value.toLowerCase();
             const status = document.getElementById('status-filter').value;
             const filtered = allJobs.filter(job => {
-                const matchSearch = !search || job.title.toLowerCase().includes(search) || (job.location || '').toLowerCase().includes(search);
+                const matchSearch = !search || (job.title || '').toLowerCase().includes(search) || (job.location || '').toLowerCase().includes(search);
                 const matchStatus = !status || job.status === status;
                 return matchSearch && matchStatus;
             });
@@ -232,16 +276,20 @@
             checkbox.disabled = true;
             try {
                 const updated = await toggleJobStatus(id, currentStatus);
-                // Update in allJobs array
+                const nextStatus = updated.status === 'active' ? 'active' : 'inactive';
                 const job = allJobs.find(j => j.id === id);
-                if (job) job.status = updated.status;
+                if (job) job.status = nextStatus;
 
                 const badge = document.getElementById('badge-' + id);
                 if (badge) {
-                    badge.className = `badge ${updated.status === 'active' ? 'badge-active' : 'badge-inactive'}`;
-                    badge.innerHTML = `<span class="badge-dot"></span>${updated.status}`;
+                    badge.className = `badge ${nextStatus === 'active' ? 'badge-active' : 'badge-inactive'}`;
+                    badge.innerHTML = '';
+                    const dot = document.createElement('span');
+                    dot.className = 'badge-dot';
+                    badge.appendChild(dot);
+                    badge.appendChild(document.createTextNode(nextStatus));
                 }
-                showToast(`Job marked as ${updated.status}`, 'success');
+                showToast(`Job marked as ${nextStatus}`, 'success');
             } catch (err) {
                 checkbox.checked = !checkbox.checked; // revert
                 showToast('Failed to update status: ' + err.message, 'error');

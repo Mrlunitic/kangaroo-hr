@@ -974,6 +974,7 @@ body {
   transform: translateY(-10px);
 }
 
+.certificate-item h3,
 .certificate-item h4 {
   margin-top: 10px;
   font-size: 1.1rem;

@@ -804,3 +804,8 @@ tbody td { padding: 14px 16px; vertical-align: middle; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
     .page-content { padding: 16px; }
 }
+
+/* Hide protected admin pages until auth verification completes */
+body.auth-checking {
+    visibility: hidden;
+}

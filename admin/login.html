@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login | Kangaroo HR</title>
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -57,20 +61,15 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/security-utils.js"></script>
     <script src="js/admin.js"></script>
     <script>
         (async () => {
-            // If already logged in, redirect
+            // If already logged in with a valid session, redirect
             await redirectIfLoggedIn();
 
-            // Load saved credentials
-            const savedEmail = localStorage.getItem('khr_admin_email');
-            const savedPwd = localStorage.getItem('khr_admin_pwd');
-            if (savedEmail && savedPwd) {
-                document.getElementById('email').value = savedEmail;
-                document.getElementById('password').value = savedPwd;
-                document.getElementById('remember-me').checked = true;
-            }
+            // Restore only the non-sensitive "Remember me" session persistence preference
+            document.getElementById('remember-me').checked = isRememberMeEnabled();
         })();
 
         document.getElementById('show-password').addEventListener('change', function () {
@@ -92,27 +91,22 @@
             const password = document.getElementById('password').value;
             const rememberMe = document.getElementById('remember-me').checked;
 
+            // Control Supabase Auth session persistence (localStorage vs sessionStorage); never store password
+            setRememberMePreference(rememberMe);
+
             const { error } = await sb.auth.signInWithPassword({ email, password });
 
             if (error) {
-                errorMsg.textContent = error.message.includes('Invalid')
+                const msg = (error.message || '').toLowerCase();
+                errorMsg.textContent = msg.includes('invalid') || msg.includes('credentials')
                     ? 'Invalid email or password. Please try again.'
-                    : error.message;
+                    : 'Unable to sign in. Please verify your credentials and try again.';
                 errorEl.classList.add('show');
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In to Dashboard';
             } else {
-                // Save or clear credentials
-                if (rememberMe) {
-                    localStorage.setItem('khr_admin_email', email);
-                    localStorage.setItem('khr_admin_pwd', password);
-                } else {
-                    localStorage.removeItem('khr_admin_email');
-                    localStorage.removeItem('khr_admin_pwd');
-                }
-
                 btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Success! Redirecting...';
-                setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+                setTimeout(() => { window.location.replace('dashboard.html'); }, 800);
             }
         });
     </script>
